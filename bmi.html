@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>ИМТ - TRAIN HARD</title>
+		<link rel="stylesheet" href="css/styles.css" />
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+	</head>
+	<body class="bmi-page">
+		<header class="header-transparent">
+			<nav>
+				<div class="logo">💪 TRAIN<span>HARD</span></div>
+				<ul>
+					<li><a href="index.html">Главная</a></li>
+					<li><a href="bmi.html" class="active">ИМТ</a></li>
+					<li><a href="workouts.html">Тренировки</a></li>
+				</ul>
+			</nav>
+		</header>
+
+		<main class="full-width">
+			<!-- Hero секция ИМТ -->
+			<section class="bmi-hero-full">
+				<div class="bmi-hero-grid">
+					<div class="bmi-hero-content">
+						<span class="section-tag brutal white">02 / КАЛЬКУЛЯТОР</span>
+						<h1 class="bmi-hero-title brutal">
+							<span>ИНДЕКС</span>
+							<span class="accent-block">МАССЫ</span>
+							<span>ТЕЛА</span>
+						</h1>
+						<p class="bmi-hero-desc">
+							Цифры не врут. Узнай свой ИМТ и получи
+							<span class="highlight">персональную стратегию</span>
+							действий. Никаких общих фраз — только конкретика.
+						</p>
+						<div class="bmi-quick-facts">
+							<div class="fact brutal">
+								<i class="fas fa-bolt"></i>
+								<span>Мгновенно</span>
+							</div>
+							<div class="fact brutal">
+								<i class="fas fa-bullseye"></i>
+								<span>Точно</span>
+							</div>
+							<div class="fact brutal">
+								<i class="fas fa-chart-line"></i>
+								<span>Советы</span>
+							</div>
+						</div>
+					</div>
+					<div class="bmi-hero-visual">
+						<div class="bmi-scale brutal">
+							<div class="scale-item under">Недостаток</div>
+							<div class="scale-item normal active">Норма</div>
+							<div class="scale-item over">Избыток</div>
+							<div class="scale-item obese">Ожирение</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Калькулятор ИМТ -->
+			<section class="calculator-full">
+				<div class="calculator-grid">
+					<div class="calculator-card brutal">
+						<h2 class="calculator-title">ВВЕДИ ДАННЫЕ</h2>
+
+						<div class="input-group brutal">
+							<label for="weight">
+								<i class="fas fa-weight-scale"></i>
+								ВЕС (КГ)
+							</label>
+							<input
+								type="number"
+								id="weight"
+								placeholder="75"
+								class="brutal-input" />
+						</div>
+
+						<div class="input-group brutal">
+							<label for="height">
+								<i class="fas fa-ruler"></i>
+								РОСТ (СМ)
+							</label>
+							<input
+								type="number"
+								id="height"
+								placeholder="178"
+								class="brutal-input" />
+						</div>
+
+						<button id="calculate-bmi" class="btn brutal large full-width">
+							<span>РАССЧИТАТЬ</span>
+							<i class="fas fa-arrow-right"></i>
+						</button>
+					</div>
+
+					<div
+						class="result-card brutal"
+						id="result-card"
+						style="display: none">
+						<div class="result-header">
+							<span class="result-label">ТВОЙ ИМТ</span>
+							<span class="result-value" id="bmi-value">23.7</span>
+						</div>
+
+						<div class="result-category" id="bmi-category">
+							<span class="category-badge">НОРМАЛЬНЫЙ ВЕС</span>
+						</div>
+
+						<div class="result-progress brutal">
+							<div class="progress-track">
+								<div
+									class="progress-fill"
+									id="bmi-progress"
+									style="width: 60%"></div>
+							</div>
+							<div class="progress-markers">
+								<span>18.5</span>
+								<span>25</span>
+								<span>30</span>
+								<span>35</span>
+							</div>
+						</div>
+
+						<div class="result-recommendations brutal" id="bmi-recommendation">
+							<!-- Заполняется JS -->
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Шкала ИМТ -->
+			<section class="bmi-scale-full">
+				<h2 class="section-title brutal white">КАТЕГОРИИ ВЕСА</h2>
+
+				<div class="scale-cards">
+					<div class="scale-card brutal under">
+						<div class="scale-range">< 18.5</div>
+						<h3>НЕДОСТАТОК</h3>
+						<p>Требуется набор массы. Фокус на силовые и питание.</p>
+						<div class="scale-icon">⚠️</div>
+					</div>
+
+					<div class="scale-card brutal normal active">
+						<div class="scale-range">18.5 - 25</div>
+						<h3>НОРМА</h3>
+						<p>Отличная форма. Поддерживай режим и работай над рельефом.</p>
+						<div class="scale-icon">✅</div>
+					</div>
+
+					<div class="scale-card brutal over">
+						<div class="scale-range">25 - 30</div>
+						<h3>ИЗБЫТОК</h3>
+						<p>Пора сбрасывать. Кардио + дефицит калорий.</p>
+						<div class="scale-icon">⚡</div>
+					</div>
+
+					<div class="scale-card brutal obese">
+						<div class="scale-range">30 - 40+</div>
+						<h3>ОЖИРЕНИЕ</h3>
+						<p>Требуется консультация врача и системный подход.</p>
+						<div class="scale-icon">🏥</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Рекомендации по категориям -->
+			<section class="advice-full">
+				<div class="advice-grid">
+					<div class="advice-card brutal">
+						<div class="advice-icon">🍗</div>
+						<h3>НАБОР МАССЫ</h3>
+						<ul>
+							<li>+500 ккал к норме</li>
+							<li>2г белка / кг веса</li>
+							<li>Базовая тройка</li>
+						</ul>
+					</div>
+
+					<div class="advice-card brutal accent">
+						<div class="advice-icon">⚖️</div>
+						<h3>ПОДДЕРЖАНИЕ</h3>
+						<ul>
+							<li>Баланс БЖУ</li>
+							<li>3-4 тренировки</li>
+							<li>Контроль веса</li>
+						</ul>
+					</div>
+
+					<div class="advice-card brutal">
+						<div class="advice-icon">🔥</div>
+						<h3>СНИЖЕНИЕ</h3>
+						<ul>
+							<li>-300 ккал дефицит</li>
+							<li>Кардио 3 раза</li>
+							<li>Больше клетчатки</li>
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<!-- Призыв к тренировкам -->
+			<section class="cta-mini brutal">
+				<div class="cta-mini-content">
+					<h3>ЗНАЕШЬ СВОЙ ИМТ?</h3>
+					<p>Пора подбирать упражнения под твою цель</p>
+					<a href="workouts.html" class="btn brutal">
+						<span>К ТРЕНИРОВКАМ</span>
+						<i class="fas fa-arrow-right"></i>
+					</a>
+				</div>
+			</section>
+		</main>
+
+		<footer class="footer-full">
+			<div class="footer-content">
+				<div class="footer-logo">💪 TRAIN<span>HARD</span></div>
+				<p>© 2025. Цифры не врут.</p>
+			</div>
+		</footer>
+
+		<script>
+			document
+				.getElementById('calculate-bmi')
+				.addEventListener('click', function () {
+					const weight = parseFloat(document.getElementById('weight').value)
+					const height =
+						parseFloat(document.getElementById('height').value) / 100
+
+					if (isNaN(weight) || isNaN(height) || weight <= 0 || height <= 0) {
+						alert('Введи нормальные данные, бро!')
+						return
+					}
+
+					const bmi = weight / (height * height)
+					const bmiRounded = bmi.toFixed(1)
+
+					let category = ''
+					let recommendation = ''
+					let progressWidth = '0%'
+					let categoryClass = ''
+
+					if (bmi < 18.5) {
+						category = 'НЕДОСТАТОЧНАЯ МАССА'
+						recommendation =
+							'🍗 НАБИРАЙ: Увеличь калорийность на 300-500 ккал. Делай базу: присед, жим, тяга. 4-5 приемов пищи. Белок 2г/кг.'
+						progressWidth = '20%'
+						categoryClass = 'under'
+					} else if (bmi < 25) {
+						category = 'НОРМАЛЬНЫЙ ВЕС'
+						recommendation =
+							'✅ ДЕРЖИ: Отличный показатель! Работай над рельефом. Силовые 3 раза + кардио. Следи за качеством еды.'
+						progressWidth = '40%'
+						categoryClass = 'normal'
+					} else if (bmi < 30) {
+						category = 'ИЗБЫТОЧНАЯ МАССА'
+						recommendation =
+							'⚡ СБРАСЫВАЙ: Дефицит 300-400 ккал. Кардио 3-4 раза. Убери быстрые углеводы. Пей больше воды.'
+						progressWidth = '65%'
+						categoryClass = 'over'
+					} else if (bmi < 35) {
+						category = 'ОЖИРЕНИЕ I СТЕПЕНИ'
+						recommendation =
+							'⚠️ ДЕЙСТВУЙ: Врач + диетолог. Дефицит 500-600 ккал. Ходьба 10к шагов. Исключи сахар и фастфуд.'
+						progressWidth = '80%'
+						categoryClass = 'obese'
+					} else {
+						category = 'ОЖИРЕНИЕ II+ СТЕПЕНИ'
+						recommendation =
+							'🏥 СРОЧНО: Медицинское наблюдение. Плавное снижение. Только ходьба. Исключи всё вредное.'
+						progressWidth = '95%'
+						categoryClass = 'obese'
+					}
+
+					document.getElementById('bmi-value').textContent = bmiRounded
+					document.getElementById('bmi-category').innerHTML =
+						`<span class="category-badge ${categoryClass}">${category}</span>`
+					document.getElementById('bmi-progress').style.width = progressWidth
+					document.getElementById('bmi-recommendation').innerHTML =
+						`<i class="fas fa-lightbulb"></i> ${recommendation}`
+
+					const resultCard = document.getElementById('result-card')
+					resultCard.style.display = 'block'
+					resultCard.scrollIntoView({ behavior: 'smooth' })
+				})
+		</script>
+	</body>
+</html>

@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Тренировки - TRAIN HARD</title>
+		<link rel="stylesheet" href="css/styles.css" />
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+	</head>
+	<body class="workouts-page">
+		<header class="header-transparent">
+			<nav>
+				<div class="logo">💪 TRAIN<span>HARD</span></div>
+				<ul>
+					<li><a href="index.html">Главная</a></li>
+					<li><a href="bmi.html">ИМТ</a></li>
+					<li><a href="workouts.html" class="active">Тренировки</a></li>
+				</ul>
+			</nav>
+		</header>
+
+		<main class="full-width">
+			<!-- Hero тренировок -->
+			<section class="workouts-hero-full">
+				<div class="workouts-hero-grid">
+					<div class="workouts-hero-content">
+						<span class="section-tag brutal white">03 / ПРОГРАММЫ</span>
+						<h1 class="workouts-hero-title brutal">
+							<span>50+</span>
+							<span class="accent-block">УПРАЖНЕНИЙ</span>
+						</h1>
+						<p class="workouts-hero-desc">
+							На любой вкус. Дома или на улице. Для новичков и профи. С
+							таймерами и подробным описанием.
+						</p>
+					</div>
+					<div class="workouts-hero-stats">
+						<div class="stat-circle brutal">🏠<span>25 дом</span></div>
+						<div class="stat-circle brutal">🌳<span>25 улица</span></div>
+						<div class="stat-circle brutal">⏱️<span>таймеры</span></div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Фильтры -->
+			<section class="filters-full">
+				<div class="filters-bar brutal">
+					<div class="search-wrapper">
+						<i class="fas fa-search"></i>
+						<input
+							type="text"
+							id="search-exercise"
+							placeholder="ПОИСК УПРАЖНЕНИЙ..." />
+					</div>
+
+					<div class="filter-group brutal horizontal">
+						<span class="filter-label">📍 ГДЕ:</span>
+						<div class="filter-buttons">
+							<button
+								class="filter-btn active"
+								data-filter="location"
+								data-value="all">
+								ВСЕ
+							</button>
+							<button
+								class="filter-btn"
+								data-filter="location"
+								data-value="home">
+								🏠 ДОМА
+							</button>
+							<button
+								class="filter-btn"
+								data-filter="location"
+								data-value="outdoor">
+								🌳 УЛИЦА
+							</button>
+						</div>
+					</div>
+
+					<div class="filter-group brutal horizontal">
+						<span class="filter-label">💪 МЫШЦЫ:</span>
+						<div class="filter-buttons">
+							<button
+								class="filter-btn active"
+								data-filter="muscle"
+								data-value="all">
+								ВСЕ
+							</button>
+							<button
+								class="filter-btn"
+								data-filter="muscle"
+								data-value="грудь">
+								ГРУДЬ
+							</button>
+							<button
+								class="filter-btn"
+								data-filter="muscle"
+								data-value="спина">
+								СПИНА
+							</button>
+							<button class="filter-btn" data-filter="muscle" data-value="ноги">
+								НОГИ
+							</button>
+							<button
+								class="filter-btn"
+								data-filter="muscle"
+								data-value="пресс">
+								ПРЕСС
+							</button>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Сетка упражнений -->
+			<section class="exercises-full">
+				<div class="exercises-grid" id="exercises-grid"></div>
+
+				<!-- Нет результатов -->
+				<div class="no-results brutal" id="no-results" style="display: none">
+					<i class="fas fa-search"></i>
+					<h3>НИЧЕГО НЕ НАЙДЕНО</h3>
+					<p>Попробуй другие фильтры</p>
+				</div>
+			</section>
+		</main>
+
+		<footer class="footer-full">
+			<div class="footer-content">
+				<div class="footer-logo">💪 TRAIN<span>HARD</span></div>
+				<p>© 2025. Жми железо.</p>
+			</div>
+		</footer>
+
+		<script>
+			// База упражнений
+			const exercises = [
+				{
+					name: 'ОТЖИМАНИЯ',
+					muscle: 'грудь',
+					muscleGroup: 'ГРУДЬ / ПЛЕЧИ / ТРИЦЕПС',
+					description:
+						'Классика. Руки шире плеч. Корпус прямой. Грудь касается пола.',
+					icon: 'fa-solid fa-dumbbell',
+					time: 30,
+					location: 'home',
+					difficulty: 'BEGINNER'
+				},
+				{
+					name: 'ПРИСЕДАНИЯ',
+					muscle: 'ноги',
+					muscleGroup: 'НОГИ / ЯГОДИЦЫ',
+					description: 'Спина прямая. Таз назад. Колени за носки не выходят.',
+					icon: 'fa-solid fa-person-walking',
+					time: 45,
+					location: 'home',
+					difficulty: 'BEGINNER'
+				},
+				{
+					name: 'ПЛАНКА',
+					muscle: 'пресс',
+					muscleGroup: 'ПРЕСС / СПИНА / КОР',
+					description: 'Тело прямой линией. Не прогибаться. Дышать ровно.',
+					icon: 'fa-solid fa-person',
+					time: 60,
+					location: 'home',
+					difficulty: 'INTERMEDIATE'
+				},
+				{
+					name: 'ПОДТЯГИВАНИЯ',
+					muscle: 'спина',
+					muscleGroup: 'СПИНА / БИЦЕПС',
+					description: 'Хват шире плеч. Грудь к турнику. Опускаться плавно.',
+					icon: 'fa-solid fa-hand',
+					time: 30,
+					location: 'outdoor',
+					difficulty: 'ADVANCED'
+				},
+				{
+					name: 'БЕРПИ',
+					muscle: 'все тело',
+					muscleGroup: 'ВСЁ ТЕЛО / КАРДИО',
+					description:
+						'Взрывное. Упал-отжался-прыгнул. Максимум интенсивности.',
+					icon: 'fa-solid fa-person-running',
+					time: 30,
+					location: 'outdoor',
+					difficulty: 'ADVANCED'
+				},
+				{
+					name: 'ВЫПАДЫ',
+					muscle: 'ноги',
+					muscleGroup: 'НОГИ / ЯГОДИЦЫ',
+					description: 'Шаг вперед. Колено 90°. Спина прямая.',
+					icon: 'fa-solid fa-person-walking',
+					time: 40,
+					location: 'home',
+					difficulty: 'INTERMEDIATE'
+				},
+				{
+					name: 'ОТЖИМАНИЯ НА БРУСЬЯХ',
+					muscle: 'грудь',
+					muscleGroup: 'ГРУДЬ / ТРИЦЕПС',
+					description:
+						'Корпус чуть вперед. Опускаться до комфорта. Без рывков.',
+					icon: 'fa-solid fa-dumbbell',
+					time: 30,
+					location: 'outdoor',
+					difficulty: 'ADVANCED'
+				},
+				{
+					name: 'СКАКАЛКА',
+					muscle: 'ноги',
+					muscleGroup: 'НОГИ / КАРДИО',
+					description: 'Прыжки на носках. Вращать запястьями. Держать ритм.',
+					icon: 'fa-solid fa-rope',
+					time: 60,
+					location: 'outdoor',
+					difficulty: 'INTERMEDIATE'
+				}
+			]
+
+			let currentFilters = {
+				search: '',
+				location: 'all',
+				muscle: 'all'
+			}
+
+			// Функция создания карточки
+			function createExerciseCard(exercise) {
+				const card = document.createElement('div')
+				card.className = 'exercise-card brutal'
+				card.dataset.name = exercise.name.toLowerCase()
+				card.dataset.muscle = exercise.muscle
+				card.dataset.location = exercise.location
+
+				const locationIcon = exercise.location === 'home' ? '🏠' : '🌳'
+				const difficultyColor =
+					exercise.difficulty === 'BEGINNER'
+						? '#26de81'
+						: exercise.difficulty === 'INTERMEDIATE'
+							? '#f39c12'
+							: '#ff3333'
+
+				card.innerHTML = `
+                <div class="exercise-card-header">
+                    <span class="exercise-location">${locationIcon} ${exercise.location === 'home' ? 'ДОМА' : 'УЛИЦА'}</span>
+                    <span class="exercise-difficulty" style="background: ${difficultyColor}">${exercise.difficulty}</span>
+                </div>
+                <div class="exercise-card-body">
+                    <div class="exercise-icon">
+                        <i class="fas ${exercise.icon}"></i>
+                    </div>
+                    <h3 class="exercise-name">${exercise.name}</h3>
+                    <div class="exercise-muscle">${exercise.muscleGroup}</div>
+                    <p class="exercise-desc">${exercise.description}</p>
+                </div>
+                <div class="exercise-card-footer">
+                    <div class="exercise-timer" data-exercise="${exercise.name}">
+                        <div class="timer-display brutal">${formatTime(exercise.time)}</div>
+                        <div class="timer-progress">
+                            <div class="progress-fill" style="width: 100%"></div>
+                        </div>
+                        <div class="timer-actions">
+                            <button class="timer-btn start">▶ СТАРТ</button>
+                            <button class="timer-btn pause" disabled>⏸ ПАУЗА</button>
+                            <button class="timer-btn reset">↺ СБРОС</button>
+                        </div>
+                    </div>
+                </div>
+            `
+
+				setupTimer(card, exercise)
+				return card
+			}
+
+			function formatTime(seconds) {
+				const mins = Math.floor(seconds / 60)
+				const secs = seconds % 60
+				return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`
+			}
+
+			function setupTimer(card, exercise) {
+				const timerDiv = card.querySelector('.exercise-timer')
+				const timeDisplay = timerDiv.querySelector('.timer-display')
+				const progressFill = timerDiv.querySelector('.progress-fill')
+				const startBtn = timerDiv.querySelector('.start')
+				const pauseBtn = timerDiv.querySelector('.pause')
+				const resetBtn = timerDiv.querySelector('.reset')
+
+				let timeLeft = exercise.time
+				let timerInterval = null
+				let isRunning = false
+
+				const updateDisplay = () => {
+					timeDisplay.textContent = formatTime(timeLeft)
+					const progress = (timeLeft / exercise.time) * 100
+					progressFill.style.width = `${progress}%`
+
+					if (timeLeft <= 5) progressFill.style.background = '#ff3333'
+					else if (timeLeft <= 10) progressFill.style.background = '#f39c12'
+					else progressFill.style.background = '#26de81'
+				}
+
+				const startTimer = () => {
+					if (isRunning || timeLeft <= 0) return
+					isRunning = true
+					startBtn.disabled = true
+					pauseBtn.disabled = false
+
+					timerInterval = setInterval(() => {
+						if (timeLeft > 0) {
+							timeLeft--
+							updateDisplay()
+						} else {
+							stopTimer()
+							if (navigator.vibrate) navigator.vibrate(500)
+							alert(`🔥 ${exercise.name} - ГОТОВО!`)
+						}
+					}, 1000)
+				}
+
+				const stopTimer = () => {
+					clearInterval(timerInterval)
+					isRunning = false
+					startBtn.disabled = false
+					pauseBtn.disabled = true
+				}
+
+				const resetTimer = () => {
+					stopTimer()
+					timeLeft = exercise.time
+					updateDisplay()
+				}
+
+				startBtn.addEventListener('click', startTimer)
+				pauseBtn.addEventListener('click', stopTimer)
+				resetBtn.addEventListener('click', resetTimer)
+			}
+
+			// Фильтрация
+			function filterExercises() {
+				const cards = document.querySelectorAll('.exercise-card')
+				let visibleCount = 0
+
+				cards.forEach(card => {
+					const name = card.dataset.name
+					const muscle = card.dataset.muscle
+					const location = card.dataset.location
+
+					const searchMatch =
+						!currentFilters.search ||
+						name.includes(currentFilters.search.toLowerCase())
+					const muscleMatch =
+						currentFilters.muscle === 'all' || muscle === currentFilters.muscle
+					const locationMatch =
+						currentFilters.location === 'all' ||
+						location === currentFilters.location
+
+					if (searchMatch && muscleMatch && locationMatch) {
+						card.style.display = 'flex'
+						visibleCount++
+					} else {
+						card.style.display = 'none'
+					}
+				})
+
+				document.getElementById('no-results').style.display =
+					visibleCount === 0 ? 'flex' : 'none'
+			}
+
+			// Инициализация
+			document.addEventListener('DOMContentLoaded', () => {
+				const grid = document.getElementById('exercises-grid')
+				exercises.forEach(ex => grid.appendChild(createExerciseCard(ex)))
+
+				// Поиск
+				document
+					.getElementById('search-exercise')
+					.addEventListener('input', e => {
+						currentFilters.search = e.target.value
+						filterExercises()
+					})
+
+				// Фильтры
+				document.querySelectorAll('.filter-btn').forEach(btn => {
+					btn.addEventListener('click', () => {
+						const filterType = btn.dataset.filter
+						const filterValue = btn.dataset.value
+
+						// Убираем active у всех кнопок этой группы
+						document
+							.querySelectorAll(`[data-filter="${filterType}"]`)
+							.forEach(b => b.classList.remove('active'))
+
+						btn.classList.add('active')
+						currentFilters[filterType] = filterValue
+						filterExercises()
+					})
+				})
+			})
+		</script>
+	</body>
+</html>
