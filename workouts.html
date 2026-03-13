@@ -8,6 +8,627 @@
 		<link
 			rel="stylesheet"
 			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+		<style>
+			/* Дополнительные стили прямо в файле для гарантии */
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+
+			body {
+				font-family: 'Arial', sans-serif;
+				background: #0a0a0a;
+				color: #f5f5f5;
+				line-height: 1.6;
+			}
+
+			.header-transparent {
+				background: transparent;
+				position: absolute;
+				width: 100%;
+				z-index: 100;
+				padding: 1.5rem 2rem;
+			}
+
+			.header-transparent nav {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				max-width: 1600px;
+				margin: 0 auto;
+			}
+
+			.logo {
+				font-size: 1.8rem;
+				font-weight: 900;
+				letter-spacing: -1px;
+			}
+
+			.logo span {
+				color: #333333;
+				background: white;
+				padding: 0.2rem 0.5rem;
+				margin-left: 0.3rem;
+			}
+
+			.header-transparent nav ul {
+				display: flex;
+				gap: 3rem;
+				list-style: none;
+			}
+
+			.header-transparent nav ul li a {
+				color: #f5f5f5;
+				font-weight: 700;
+				font-size: 1.1rem;
+				text-transform: uppercase;
+				text-decoration: none;
+				padding: 0.5rem 0;
+				border-bottom: 2px solid transparent;
+			}
+
+			.header-transparent nav ul li a:hover,
+			.header-transparent nav ul li a.active {
+				border-bottom-color: #333333;
+			}
+
+			.full-width {
+				max-width: 100%;
+				padding: 0;
+				margin: 0;
+			}
+
+			.workouts-hero-full {
+				min-height: 50vh;
+				display: flex;
+				align-items: center;
+				background: #0a0a0a;
+				padding: 8rem 4rem 4rem;
+				border-bottom: 4px solid white;
+			}
+
+			.workouts-hero-grid {
+				display: grid;
+				grid-template-columns: 1fr;
+				gap: 4rem;
+				max-width: 1600px;
+				margin: 0 auto;
+				width: 100%;
+			}
+
+			.section-tag.brutal.white {
+				margin-left: 26px;
+				display: inline-block;
+				background: white;
+				color: #333333;
+				padding: 0.5rem 1.5rem;
+				font-weight: 900;
+				font-size: 1rem;
+				border: 2px solid #333333;
+				margin-bottom: 1.5rem;
+			}
+
+			.workouts-hero-title {
+				font-size: 5rem;
+				font-weight: 900;
+				line-height: 0.9;
+				text-transform: uppercase;
+				margin: 1rem 0 2rem;
+			}
+
+			.workouts-hero-title span {
+				display: block;
+			}
+
+			.workouts-hero-title .accent-block {
+				background: #333333;
+				color: white;
+				padding: 0.2rem 0.5rem;
+				display: inline-block;
+				margin: 0.5rem 0;
+			}
+
+			.workouts-hero-desc {
+				font-size: 1.3rem;
+				color: #a0a0a0;
+				max-width: 80%;
+				line-height: 1.4;
+			}
+
+			.workouts-hero-stats {
+				display: flex;
+				gap: 2rem;
+				align-items: center;
+				justify-content: flex-end;
+			}
+
+			.stat-circle {
+				width: 120px;
+				height: 120px;
+				background: #1a1a1a;
+				border: 4px solid white;
+				border-radius: 50%;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				font-size: 2rem;
+				font-weight: 900;
+				box-shadow: 8px 8px 0 white;
+			}
+
+			.stat-circle span {
+				font-size: 0.8rem;
+				color: #a0a0a0;
+				margin-top: 0.3rem;
+			}
+
+			.filters-full {
+				padding: 2rem 4rem;
+				background: #1a1a1a;
+				border-bottom: 4px solid white;
+			}
+
+			.filters-bar.brutal {
+				background: #0a0a0a;
+				border: 4px solid white;
+				padding: 2rem;
+				max-width: 1600px;
+				margin: 0 auto;
+				box-shadow: 8px 8px 0 white;
+			}
+
+			.search-wrapper {
+				position: relative;
+				margin-bottom: 2rem;
+			}
+
+			.search-wrapper i {
+				position: absolute;
+				left: 1rem;
+				top: 50%;
+				transform: translateY(-50%);
+				color: #333333;
+				font-size: 1.2rem;
+			}
+
+			.search-wrapper input {
+				width: 100%;
+				background: #1a1a1a;
+				border: 3px solid white;
+				padding: 1rem 1rem 1rem 3rem;
+				color: white;
+				font-weight: 700;
+				font-size: 1.1rem;
+				border-radius: 0;
+			}
+
+			.search-wrapper input:focus {
+				outline: none;
+				border-color: #333333;
+			}
+
+			.filter-group.brutal.horizontal {
+				gap: 1rem;
+				display: flex;
+				flex-direction: column;
+				align-items: start;
+				flex-wrap: wrap;
+			}
+
+			.filter-label {
+				font-weight: 900;
+				color: #333333;
+				min-width: 80px;
+			}
+
+			.filter-buttons {
+				display: flex;
+				gap: 0.5rem;
+				flex-wrap: wrap;
+			}
+
+			.filter-btn {
+				background: #1a1a1a;
+				border: 2px solid white;
+				color: white;
+				padding: 0.8rem 1.5rem;
+				font-weight: 700;
+				cursor: pointer;
+				transition: all 0.1s;
+				font-size: 0.9rem;
+			}
+
+			.filter-btn.active {
+				background: #333333;
+			}
+
+			.filter-btn:hover {
+				transform: translate(-2px, -2px);
+				box-shadow: 2px 2px 0 white;
+			}
+
+			.exercises-full {
+				padding: 4rem;
+				background: #0a0a0a;
+			}
+
+			.exercises-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+				gap: 2rem;
+				max-width: 1600px;
+				margin: 0 auto;
+			}
+
+			.exercise-card {
+				background: #1a1a1a;
+				border: 2px solid white;
+				border-radius: 24px;
+				overflow: hidden;
+				box-shadow: 12px 12px 0 white;
+				transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+				position: relative;
+				display: flex;
+				flex-direction: column;
+			}
+
+			.exercise-card:hover {
+				transform: translate(-4px, -4px);
+				box-shadow: 16px 16px 0 white;
+			}
+
+			.exercise-card-inner {
+				display: flex;
+				flex-direction: column;
+				height: 100%;
+			}
+
+			.exercise-card-header {
+				position: relative;
+				padding: 1.5rem;
+				min-height: 130px;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				overflow: hidden;
+			}
+
+			.header-overlay {
+				position: absolute;
+				top: 0;
+				left: 0;
+				right: 0;
+				bottom: 0;
+				background: repeating-linear-gradient(
+					45deg,
+					rgba(255, 255, 255, 0.1) 0px,
+					rgba(255, 255, 255, 0.1) 4px,
+					transparent 4px,
+					transparent 8px
+				);
+				pointer-events: none;
+			}
+
+			.exercise-emojis {
+				margin-top: 15px;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				position: relative;
+				z-index: 2;
+			}
+
+			.main-emoji {
+				font-size: 3.5rem;
+				filter: drop-shadow(4px 4px 0 rgba(0, 0, 0, 0.3));
+				animation: float 3s ease-in-out infinite;
+			}
+
+			@keyframes float {
+				0%,
+				100% {
+					transform: translateY(0);
+				}
+				50% {
+					transform: translateY(-5px);
+				}
+			}
+
+			.location-indicator {
+				font-size: 2rem;
+				background: rgba(255, 255, 255, 0.2);
+				backdrop-filter: blur(4px);
+				width: 50px;
+				height: 50px;
+				border-radius: 50%;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				border: 2px solid white;
+			}
+
+			.exercise-muscle-badge {
+				background: rgb(0, 0, 0);
+				color: rgb(255, 255, 255);
+				font-weight: 900;
+				padding: 0.3rem 1rem;
+				font-size: 0.9rem;
+				box-shadow: 5px 5px 0 white;
+			}
+
+			.exercise-title-row {
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				margin-bottom: 0.8rem;
+			}
+
+			.exercise-name {
+				font-size: 1.8rem;
+				font-weight: 900;
+				line-height: 1.2;
+				color: white;
+				letter-spacing: -0.5px;
+			}
+
+			.difficulty-dot {
+				width: 16px;
+				height: 16px;
+				border-radius: 50%;
+				border: 2px solid white;
+				box-shadow: 0 0 0 2px #1a1a1a;
+			}
+
+			.exercise-meta {
+				display: flex;
+				justify-content: center;
+				gap: 1rem;
+				margin-bottom: 1rem;
+				font-size: 0.9rem;
+				color: #a0a0a0;
+			}
+
+			.meta-item {
+				display: flex;
+				align-items: center;
+				gap: 0.3rem;
+				background: #2a2a2a;
+				padding: 0.3rem 0.8rem;
+				border-radius: 50px;
+				border: 1px solid #333;
+			}
+
+			.meta-item i {
+				color: #333333;
+				font-size: 0.8rem;
+			}
+
+			.exercise-desc {
+				color: #a0a0a0;
+				line-height: 1.5;
+				margin-bottom: 1.2rem;
+				font-size: 0.95rem;
+			}
+
+			.exercise-tags {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				flex-wrap: wrap;
+				gap: 0.5rem;
+			}
+
+			.tag {
+				background: #2a2a2a;
+				color: #a0a0a0;
+				padding: 0.3rem 1rem;
+				border-radius: 50px;
+				font-size: 0.8rem;
+				font-weight: 600;
+				border: 1px solid #333;
+			}
+
+			.exercise-card-footer {
+				padding: 1.5rem;
+				background: #0a0a0a;
+				border-top: 2px solid #333;
+			}
+
+			.timer-wrapper {
+				text-align: center;
+			}
+
+			.timer-display {
+				font-size: 3.2rem;
+				font-weight: 900;
+				font-family: 'Courier New', monospace;
+				color: white;
+				background: #1a1a1a;
+				padding: 0.5rem;
+				border-radius: 16px;
+				border: 2px solid white;
+				margin-bottom: 0.8rem;
+				text-shadow: 2px 2px 0 #333333;
+				letter-spacing: 5px;
+			}
+
+			.timer-progress {
+				height: 8px;
+				background: #2a2a2a;
+				border-radius: 50px;
+				margin-bottom: 1rem;
+				overflow: hidden;
+				border: 1px solid #333;
+			}
+
+			.progress-fill {
+				height: 100%;
+				transition: width 0.3s;
+				border-radius: 50px;
+			}
+
+			.timer-actions {
+				display: flex;
+				gap: 0.5rem;
+				justify-content: center;
+			}
+
+			.timer-btn {
+				width: 45px;
+				height: 45px;
+				border-radius: 50%;
+				border: 2px solid white;
+				background: #2a2a2a;
+				color: white;
+				cursor: pointer;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 1.1rem;
+				transition: all 0.1s;
+				box-shadow: 3px 3px 0 white;
+			}
+
+			.timer-btn:hover:not(:disabled) {
+				transform: translate(-1px, -1px);
+				box-shadow: 4px 4px 0 white;
+			}
+
+			.timer-btn:active:not(:disabled) {
+				transform: translate(2px, 2px);
+				box-shadow: 1px 1px 0 white;
+			}
+
+			.timer-btn.start:not(:disabled) {
+				background: #26de81;
+			}
+
+			.timer-btn.pause:not(:disabled) {
+				background: #f39c12;
+			}
+
+			.timer-btn.reset {
+				background: #333333;
+			}
+
+			.timer-btn:disabled {
+				opacity: 0.3;
+				cursor: not-allowed;
+			}
+
+			.no-results.brutal {
+				text-align: center;
+				padding: 4rem;
+				background: #1a1a1a;
+				border: 4px solid white;
+				box-shadow: 12px 12px 0 white;
+				max-width: 600px;
+				margin: 2rem auto;
+			}
+
+			.no-results i {
+				font-size: 4rem;
+				color: #333333;
+				margin-bottom: 1rem;
+			}
+
+			.no-results h3 {
+				font-size: 2rem;
+				margin-bottom: 1rem;
+			}
+
+			.footer-full {
+				background: #0a0a0a;
+				padding: 2rem 4rem;
+				border-top: 4px solid white;
+			}
+
+			.footer-content {
+				max-width: 1600px;
+				margin: 0 auto;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+			}
+
+			.footer-logo {
+				font-size: 1.5rem;
+				font-weight: 900;
+			}
+
+			.footer-logo span {
+				color: #333333;
+				background: white;
+				padding: 0.2rem 0.5rem;
+			}
+
+			@media (max-width: 1024px) {
+				.workouts-hero-grid {
+					grid-template-columns: 1fr;
+				}
+
+				.workouts-hero-stats {
+					justify-content: center;
+				}
+
+				.workouts-hero-desc {
+					max-width: 100%;
+				}
+			}
+
+			@media (max-width: 768px) {
+				.header-transparent {
+					padding: 1rem;
+				}
+
+				.header-transparent nav {
+					flex-direction: column;
+					gap: 1rem;
+				}
+
+				.header-transparent nav ul {
+					gap: 1.5rem;
+				}
+
+				.workouts-hero-full,
+				.filters-full,
+				.exercises-full {
+					padding: 6rem 1.5rem 3rem;
+				}
+
+				.workouts-hero-title {
+					font-size: 3rem;
+				}
+
+				.stat-circle {
+					width: 90px;
+					height: 90px;
+					font-size: 1.5rem;
+				}
+
+				.filter-group.brutal.horizontal {
+					flex-direction: column;
+					align-items: flex-start;
+					gap: 1rem;
+				}
+
+				.filter-label {
+					min-width: auto;
+				}
+
+				.exercises-grid {
+					grid-template-columns: 1fr;
+				}
+
+				.footer-content {
+					flex-direction: column;
+					gap: 1rem;
+					text-align: center;
+				}
+			}
+		</style>
 	</head>
 	<body class="workouts-page">
 		<header class="header-transparent">
@@ -31,15 +652,6 @@
 							<span>50+</span>
 							<span class="accent-block">УПРАЖНЕНИЙ</span>
 						</h1>
-						<p class="workouts-hero-desc">
-							На любой вкус. Дома или на улице. Для новичков и профи. С
-							таймерами и подробным описанием.
-						</p>
-					</div>
-					<div class="workouts-hero-stats">
-						<div class="stat-circle brutal">🏠<span>25 дом</span></div>
-						<div class="stat-circle brutal">🌳<span>25 улица</span></div>
-						<div class="stat-circle brutal">⏱️<span>таймеры</span></div>
 					</div>
 				</div>
 			</section>
@@ -56,7 +668,7 @@
 					</div>
 
 					<div class="filter-group brutal horizontal">
-						<span class="filter-label">📍 ГДЕ:</span>
+						<span class="filter-label">ГДЕ:</span>
 						<div class="filter-buttons">
 							<button
 								class="filter-btn active"
@@ -80,7 +692,7 @@
 					</div>
 
 					<div class="filter-group brutal horizontal">
-						<span class="filter-label">💪 МЫШЦЫ:</span>
+						<span class="filter-label">ГРУППА МЫШЦ:</span>
 						<div class="filter-buttons">
 							<button
 								class="filter-btn active"
@@ -109,6 +721,12 @@
 								data-value="пресс">
 								ПРЕСС
 							</button>
+							<button
+								class="filter-btn"
+								data-filter="muscle"
+								data-value="плечи">
+								ПЛЕЧИ
+							</button>
 						</div>
 					</div>
 				</div>
@@ -127,16 +745,10 @@
 			</section>
 		</main>
 
-		<footer class="footer-full">
-			<div class="footer-content">
-				<div class="footer-logo">💪 TRAIN<span>HARD</span></div>
-				<p>© 2025. Жми железо.</p>
-			</div>
-		</footer>
-
 		<script>
-			// База упражнений
+			// ПОЛНАЯ БАЗА: 55 УПРАЖНЕНИЙ
 			const exercises = [
+				// ===== ГРУДЬ (10 упражнений) =====
 				{
 					name: 'ОТЖИМАНИЯ',
 					muscle: 'грудь',
@@ -146,58 +758,68 @@
 					icon: 'fa-solid fa-dumbbell',
 					time: 30,
 					location: 'home',
-					difficulty: 'BEGINNER'
+					difficulty: 'BEGINNER',
+					emoji: '💪'
 				},
 				{
-					name: 'ПРИСЕДАНИЯ',
-					muscle: 'ноги',
-					muscleGroup: 'НОГИ / ЯГОДИЦЫ',
-					description: 'Спина прямая. Таз назад. Колени за носки не выходят.',
-					icon: 'fa-solid fa-person-walking',
-					time: 45,
-					location: 'home',
-					difficulty: 'BEGINNER'
-				},
-				{
-					name: 'ПЛАНКА',
-					muscle: 'пресс',
-					muscleGroup: 'ПРЕСС / СПИНА / КОР',
-					description: 'Тело прямой линией. Не прогибаться. Дышать ровно.',
-					icon: 'fa-solid fa-person',
-					time: 60,
-					location: 'home',
-					difficulty: 'INTERMEDIATE'
-				},
-				{
-					name: 'ПОДТЯГИВАНИЯ',
-					muscle: 'спина',
-					muscleGroup: 'СПИНА / БИЦЕПС',
-					description: 'Хват шире плеч. Грудь к турнику. Опускаться плавно.',
+					name: 'ОТЖИМАНИЯ УЗКИМ ХВАТОМ',
+					muscle: 'грудь',
+					muscleGroup: 'ГРУДЬ / ТРИЦЕПС',
+					description:
+						'Ладони вместе под грудью. Локти вдоль корпуса. Акцент на трицепс.',
 					icon: 'fa-solid fa-hand',
 					time: 30,
-					location: 'outdoor',
-					difficulty: 'ADVANCED'
-				},
-				{
-					name: 'БЕРПИ',
-					muscle: 'все тело',
-					muscleGroup: 'ВСЁ ТЕЛО / КАРДИО',
-					description:
-						'Взрывное. Упал-отжался-прыгнул. Максимум интенсивности.',
-					icon: 'fa-solid fa-person-running',
-					time: 30,
-					location: 'outdoor',
-					difficulty: 'ADVANCED'
-				},
-				{
-					name: 'ВЫПАДЫ',
-					muscle: 'ноги',
-					muscleGroup: 'НОГИ / ЯГОДИЦЫ',
-					description: 'Шаг вперед. Колено 90°. Спина прямая.',
-					icon: 'fa-solid fa-person-walking',
-					time: 40,
 					location: 'home',
-					difficulty: 'INTERMEDIATE'
+					difficulty: 'INTERMEDIATE',
+					emoji: '✋'
+				},
+				{
+					name: 'ОТЖИМАНИЯ НОГИ НА ВОЗВЫШЕНИИ',
+					muscle: 'грудь',
+					muscleGroup: 'ГРУДЬ / ВЕРХ ГРУДИ',
+					description:
+						'Ноги на стуле. Руки на полу. Угол наклона увеличивает нагрузку.',
+					icon: 'fa-solid fa-dumbbell',
+					time: 30,
+					location: 'home',
+					difficulty: 'ADVANCED',
+					emoji: '📈'
+				},
+				{
+					name: 'ОТЖИМАНИЯ С ХЛОПКОМ',
+					muscle: 'грудь',
+					muscleGroup: 'ГРУДЬ / ВЗРЫВНАЯ СИЛА',
+					description:
+						'Взрывное отжимание. В верхней точке хлопок. Тренирует мощь.',
+					icon: 'fa-solid fa-bolt',
+					time: 30,
+					location: 'home',
+					difficulty: 'ADVANCED',
+					emoji: '👏'
+				},
+				{
+					name: 'ОТЖИМАНИЯ АЛМАЗНЫЕ',
+					muscle: 'грудь',
+					muscleGroup: 'ГРУДЬ / ТРИЦЕПС',
+					description:
+						'Большие и указательные пальцы образуют ромб. Максимум трицепса.',
+					icon: 'fa-solid fa-diamond',
+					time: 30,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '💎'
+				},
+				{
+					name: 'ОТЖИМАНИЯ ШИРОКИМ ХВАТОМ',
+					muscle: 'грудь',
+					muscleGroup: 'ГРУДЬ / ВНЕШНЯЯ ЧАСТЬ',
+					description:
+						'Руки максимально широко. Растяжка грудных. Глубже проработка.',
+					icon: 'fa-solid fa-arrows-left-right',
+					time: 30,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '↔️'
 				},
 				{
 					name: 'ОТЖИМАНИЯ НА БРУСЬЯХ',
@@ -208,7 +830,260 @@
 					icon: 'fa-solid fa-dumbbell',
 					time: 30,
 					location: 'outdoor',
-					difficulty: 'ADVANCED'
+					difficulty: 'ADVANCED',
+					emoji: '🏋️'
+				},
+				{
+					name: 'ОТЖИМАНИЯ В СТОЙКЕ НА РУКАХ',
+					muscle: 'грудь',
+					muscleGroup: 'ПЛЕЧИ / ГРУДЬ',
+					description:
+						'У стены. Ноги вверх. Опускаться головой вниз. Для профи.',
+					icon: 'fa-solid fa-person',
+					time: 20,
+					location: 'home',
+					difficulty: 'ADVANCED',
+					emoji: '🤸'
+				},
+				{
+					name: 'ПУЛЛОВЕР',
+					muscle: 'грудь',
+					muscleGroup: 'ГРУДЬ / ШИРОЧАЙШИЕ',
+					description:
+						'Лежа на скамье. Гантель за голову. Растяжка грудной клетки.',
+					icon: 'fa-solid fa-weight-hanging',
+					time: 40,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '🏋️‍♂️'
+				},
+				{
+					name: 'СВЕДЕНИЯ РУК КРОССОВЕР',
+					muscle: 'грудь',
+					muscleGroup: 'ГРУДЬ / ВНУТРЕННЯЯ ЧАСТЬ',
+					description:
+						'С резинкой или блоками. Сведение перед собой. Пик сокращения.',
+					icon: 'fa-solid fa-hand',
+					time: 40,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '🤝'
+				},
+
+				// ===== СПИНА (10 упражнений) =====
+				{
+					name: 'ПОДТЯГИВАНИЯ',
+					muscle: 'спина',
+					muscleGroup: 'СПИНА / БИЦЕПС',
+					description: 'Хват шире плеч. Грудь к турнику. Опускаться плавно.',
+					icon: 'fa-solid fa-hand',
+					time: 30,
+					location: 'outdoor',
+					difficulty: 'ADVANCED',
+					emoji: '⬆️'
+				},
+				{
+					name: 'ПОДТЯГИВАНИЯ ОБРАТНЫМ ХВАТОМ',
+					muscle: 'спина',
+					muscleGroup: 'СПИНА / БИЦЕПС',
+					description: 'Ладони к себе. Акцент на низ широчайших и бицепс.',
+					icon: 'fa-solid fa-hand-back-fist',
+					time: 30,
+					location: 'outdoor',
+					difficulty: 'INTERMEDIATE',
+					emoji: '🤲'
+				},
+				{
+					name: 'ПОДТЯГИВАНИЯ ЗА ГОЛОВУ',
+					muscle: 'спина',
+					muscleGroup: 'ШИРОЧАЙШИЕ / ВЕРХ',
+					description: 'Гриф за голову. Локти вниз. Растяжка широчайших.',
+					icon: 'fa-solid fa-hand',
+					time: 30,
+					location: 'outdoor',
+					difficulty: 'ADVANCED',
+					emoji: '🔄'
+				},
+				{
+					name: 'АВСТРАЛИЙСКИЕ ПОДТЯГИВАНИЯ',
+					muscle: 'спина',
+					muscleGroup: 'СПИНА / РОМБОВИДНЫЕ',
+					description:
+						'Низкий турник. Ноги на полу. Тянуть грудь к перекладине.',
+					icon: 'fa-solid fa-person-walking',
+					time: 40,
+					location: 'outdoor',
+					difficulty: 'BEGINNER',
+					emoji: '📉'
+				},
+				{
+					name: 'ТЯГА ГАНТЕЛИ В НАКЛОНЕ',
+					muscle: 'спина',
+					muscleGroup: 'СПИНА / ШИРОЧАЙШИЕ',
+					description: 'Опора на скамью. Тянуть локоть вверх. Сводить лопатку.',
+					icon: 'fa-solid fa-weight-hanging',
+					time: 40,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '🔽'
+				},
+				{
+					name: 'ТЯГА ЭСПАНДЕРА К ПОЯСУ',
+					muscle: 'спина',
+					muscleGroup: 'СПИНА / БИЦЕПС',
+					description: 'Сидя на полу. Резинка за ноги. Тянуть к животу.',
+					icon: 'fa-solid fa-hand',
+					time: 40,
+					location: 'home',
+					difficulty: 'BEGINNER',
+					emoji: '🧘'
+				},
+				{
+					name: 'ГИПЕРЭКСТЕНЗИЯ',
+					muscle: 'спина',
+					muscleGroup: 'ПОЯСНИЦА / ЯГОДИЦЫ',
+					description:
+						'Лежа лицом вниз. Подъем корпуса. Не прогибаться сильно.',
+					icon: 'fa-solid fa-person',
+					time: 40,
+					location: 'home',
+					difficulty: 'BEGINNER',
+					emoji: '🐫'
+				},
+				{
+					name: 'ЛОДОЧКА',
+					muscle: 'спина',
+					muscleGroup: 'ПОЯСНИЦА / ЯГОДИЦЫ',
+					description: 'Лежа на животе. Одновременный подъем рук и ног.',
+					icon: 'fa-solid fa-ship',
+					time: 40,
+					location: 'home',
+					difficulty: 'BEGINNER',
+					emoji: '⛵'
+				},
+				{
+					name: 'ШАВАНГА',
+					muscle: 'спина',
+					muscleGroup: 'ШИРОЧАЙШИЕ / ПЛЕЧИ',
+					description: 'Из планки поочередное касание плеч. Укрепление кора.',
+					icon: 'fa-solid fa-person-walking',
+					time: 40,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '🧘‍♂️'
+				},
+				{
+					name: 'КОБРА',
+					muscle: 'спина',
+					muscleGroup: 'РАЗГИБАНИЕ СПИНЫ',
+					description: 'Лежа на животе. Ладони под плечами. Прогиб назад.',
+					icon: 'fa-solid fa-person',
+					time: 30,
+					location: 'home',
+					difficulty: 'BEGINNER',
+					emoji: '🐍'
+				},
+
+				// ===== НОГИ (15 упражнений) =====
+				{
+					name: 'ПРИСЕДАНИЯ',
+					muscle: 'ноги',
+					muscleGroup: 'НОГИ / ЯГОДИЦЫ',
+					description: 'Спина прямая. Таз назад. Колени за носки не выходят.',
+					icon: 'fa-solid fa-person-walking',
+					time: 45,
+					location: 'home',
+					difficulty: 'BEGINNER',
+					emoji: '🏋️'
+				},
+				{
+					name: 'ПРИСЕДАНИЯ СУМО',
+					muscle: 'ноги',
+					muscleGroup: 'ВНУТРЕННЯЯ ПОВЕРХНОСТЬ БЕДРА',
+					description: 'Ноги широко. Носки в стороны. Глубокий присед.',
+					icon: 'fa-solid fa-arrows-left-right',
+					time: 45,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '🦵'
+				},
+				{
+					name: 'ВЫПАДЫ',
+					muscle: 'ноги',
+					muscleGroup: 'НОГИ / ЯГОДИЦЫ',
+					description: 'Шаг вперед. Колено 90°. Спина прямая.',
+					icon: 'fa-solid fa-person-walking',
+					time: 40,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '🚶'
+				},
+				{
+					name: 'ВЫПАДЫ НАЗАД',
+					muscle: 'ноги',
+					muscleGroup: 'НОГИ / ЯГОДИЦЫ',
+					description: 'Шаг назад. Меньше нагрузки на колено. Стабильнее.',
+					icon: 'fa-solid fa-person-walking',
+					time: 40,
+					location: 'home',
+					difficulty: 'BEGINNER',
+					emoji: '⬅️'
+				},
+				{
+					name: 'БОЛГАРСКИЕ ВЫПАДЫ',
+					muscle: 'ноги',
+					muscleGroup: 'НОГИ / ЯГОДИЦЫ',
+					description: 'Задняя нога на возвышении. Максимум на переднюю.',
+					icon: 'fa-solid fa-person',
+					time: 40,
+					location: 'home',
+					difficulty: 'ADVANCED',
+					emoji: '🇧🇬'
+				},
+				{
+					name: 'ЯГОДИЧНЫЙ МОСТИК',
+					muscle: 'ноги',
+					muscleGroup: 'ЯГОДИЦЫ / БИЦЕПС БЕДРА',
+					description: 'Лежа на спине. Подъем таза. Сжать ягодицы вверху.',
+					icon: 'fa-solid fa-bridge',
+					time: 40,
+					location: 'home',
+					difficulty: 'BEGINNER',
+					emoji: '🌉'
+				},
+				{
+					name: 'МАХИ НОГАМИ',
+					muscle: 'ноги',
+					muscleGroup: 'ЯГОДИЦЫ',
+					description: 'Стоя на четвереньках. Махи вверх согнутой ногой.',
+					icon: 'fa-solid fa-person',
+					time: 30,
+					location: 'home',
+					difficulty: 'BEGINNER',
+					emoji: '🦵'
+				},
+				{
+					name: 'ЗАСКАКИВАНИЯ',
+					muscle: 'ноги',
+					muscleGroup: 'НОГИ / ВЗРЫВНАЯ СИЛА',
+					description: 'На тумбу/стул. Взрывное движение. Мягкое приземление.',
+					icon: 'fa-solid fa-arrow-up',
+					time: 30,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '⬆️'
+				},
+				{
+					name: 'БЕРПИ',
+					muscle: 'ноги',
+					muscleGroup: 'ВСЁ ТЕЛО / КАРДИО',
+					description:
+						'Взрывное. Упал-отжался-прыгнул. Максимум интенсивности.',
+					icon: 'fa-solid fa-person-running',
+					time: 30,
+					location: 'outdoor',
+					difficulty: 'ADVANCED',
+					emoji: '🔥'
 				},
 				{
 					name: 'СКАКАЛКА',
@@ -218,77 +1093,323 @@
 					icon: 'fa-solid fa-rope',
 					time: 60,
 					location: 'outdoor',
-					difficulty: 'INTERMEDIATE'
+					difficulty: 'INTERMEDIATE',
+					emoji: '🪢'
+				},
+				{
+					name: 'ВЫПРЫГИВАНИЯ',
+					muscle: 'ноги',
+					muscleGroup: 'НОГИ / ВЗРЫВНАЯ СИЛА',
+					description: 'Из полуприседа выпрыгивание вверх. Руки вверх.',
+					icon: 'fa-solid fa-arrow-up',
+					time: 30,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '🚀'
+				},
+				{
+					name: 'ПРИСЕДАНИЯ ПИСТОЛЕТИКОМ',
+					muscle: 'ноги',
+					muscleGroup: 'НОГИ / БАЛАНС',
+					description: 'На одной ноге. Другая вперед. Для профи.',
+					icon: 'fa-solid fa-person',
+					time: 20,
+					location: 'home',
+					difficulty: 'ADVANCED',
+					emoji: '🔫'
+				},
+				{
+					name: 'ПОДЪЕМ НА НОСКИ',
+					muscle: 'ноги',
+					muscleGroup: 'ИКРЫ',
+					description: 'Стоя на возвышении. Опускать пятки вниз. Подъем вверх.',
+					icon: 'fa-solid fa-person',
+					time: 40,
+					location: 'home',
+					difficulty: 'BEGINNER',
+					emoji: '🦶'
+				},
+				{
+					name: 'ПРИСЕДАНИЯ ПЛИЕ',
+					muscle: 'ноги',
+					muscleGroup: 'ВНУТРЕННЯЯ ПОВЕРХНОСТЬ',
+					description: 'Ноги широко. Носки в стороны. Спина прямая.',
+					icon: 'fa-solid fa-arrows-left-right',
+					time: 45,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '💃'
+				},
+				{
+					name: 'ВЫПАДЫ В СТОРОНУ',
+					muscle: 'ноги',
+					muscleGroup: 'НОГИ / ПРИВОДЯЩИЕ',
+					description: 'Шаг в сторону. Сгибать опорную ногу. Другая прямая.',
+					icon: 'fa-solid fa-arrow-left',
+					time: 40,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '↔️'
+				},
+
+				// ===== ПРЕСС (12 упражнений) =====
+				{
+					name: 'ПЛАНКА',
+					muscle: 'пресс',
+					muscleGroup: 'ПРЕСС / СПИНА / КОР',
+					description: 'Тело прямой линией. Не прогибаться. Дышать ровно.',
+					icon: 'fa-solid fa-person',
+					time: 60,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '🧱'
+				},
+				{
+					name: 'БОКОВАЯ ПЛАНКА',
+					muscle: 'пресс',
+					muscleGroup: 'КОСЫЕ МЫШЦЫ',
+					description: 'На предплечье. Тело прямая линия. Не заваливаться.',
+					icon: 'fa-solid fa-person',
+					time: 40,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '↘️'
+				},
+				{
+					name: 'СКРУЧИВАНИЯ',
+					muscle: 'пресс',
+					muscleGroup: 'ПРЯМАЯ МЫШЦА',
+					description: 'Лежа на спине. Ноги согнуты. Скручивать корпус.',
+					icon: 'fa-solid fa-person',
+					time: 40,
+					location: 'home',
+					difficulty: 'BEGINNER',
+					emoji: '🌀'
+				},
+				{
+					name: 'ОБРАТНЫЕ СКРУЧИВАНИЯ',
+					muscle: 'пресс',
+					muscleGroup: 'НИЖНИЙ ПРЕСС',
+					description: 'Лежа на спине. Ноги вверх. Подъем таза.',
+					icon: 'fa-solid fa-arrow-up',
+					time: 40,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '⬆️'
+				},
+				{
+					name: 'ВЕЛОСИПЕД',
+					muscle: 'пресс',
+					muscleGroup: 'ВЕСЬ ПРЕСС',
+					description:
+						'Лежа на спине. Поочередное сгибание ног. Локоть к колену.',
+					icon: 'fa-solid fa-bicycle',
+					time: 40,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '🚲'
+				},
+				{
+					name: 'НОЖНИЦЫ',
+					muscle: 'пресс',
+					muscleGroup: 'НИЖНИЙ ПРЕСС',
+					description: 'Лежа на спине. Ноги прямые. Перекрестные движения.',
+					icon: 'fa-solid fa-scissors',
+					time: 40,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '✂️'
+				},
+				{
+					name: 'ПОДЪЕМ НОГ',
+					muscle: 'пресс',
+					muscleGroup: 'НИЖНИЙ ПРЕСС',
+					description: 'Вис на турнике. Подъем прямых ног до параллели.',
+					icon: 'fa-solid fa-arrow-up',
+					time: 30,
+					location: 'outdoor',
+					difficulty: 'ADVANCED',
+					emoji: '⬆️'
+				},
+				{
+					name: 'СКЛАДКА',
+					muscle: 'пресс',
+					muscleGroup: 'ВЕСЬ ПРЕСС',
+					description: 'Сидя на полу. Одновременный подъем рук и ног.',
+					icon: 'fa-solid fa-folder',
+					time: 40,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '📁'
+				},
+				{
+					name: 'АЛЬПИНИСТ',
+					muscle: 'пресс',
+					muscleGroup: 'ПРЕСС / КАРДИО',
+					description:
+						'В упоре лежа. Поочередное подтягивание коленей к груди.',
+					icon: 'fa-solid fa-person-running',
+					time: 40,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '🧗'
+				},
+				{
+					name: 'ВАКУУМ',
+					muscle: 'пресс',
+					muscleGroup: 'ПОПЕРЕЧНАЯ МЫШЦА',
+					description: 'Стоя или лежа. Выдохнуть. Втянуть живот под ребра.',
+					icon: 'fa-solid fa-wind',
+					time: 30,
+					location: 'home',
+					difficulty: 'BEGINNER',
+					emoji: '🌀'
+				},
+				{
+					name: 'ПОДЪЕМ НОГ ЛЕЖА',
+					muscle: 'пресс',
+					muscleGroup: 'НИЖНИЙ ПРЕСС',
+					description: 'Лежа на спине. Подъем прямых ног до 90°.',
+					icon: 'fa-solid fa-arrow-up',
+					time: 40,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '⬆️'
+				},
+				{
+					name: 'РУССКИЙ ТВИСТ',
+					muscle: 'пресс',
+					muscleGroup: 'КОСЫЕ МЫШЦЫ',
+					description: 'Сидя на ягодицах. Повороты корпуса с отягощением.',
+					icon: 'fa-solid fa-rotate',
+					time: 40,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '🇷🇺'
+				},
+
+				// ===== ПЛЕЧИ (8 упражнений) =====
+				{
+					name: 'ОТЖИМАНИЯ УГОЛКОМ',
+					muscle: 'плечи',
+					muscleGroup: 'ПЛЕЧИ / ВЕРХ',
+					description: 'Таз вверх. Ноги прямые. Руки шире плеч.',
+					icon: 'fa-solid fa-dumbbell',
+					time: 30,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '📐'
+				},
+				{
+					name: 'МАХИ ГАНТЕЛЯМИ',
+					muscle: 'плечи',
+					muscleGroup: 'ДЕЛЬТЫ',
+					description: 'Руки чуть согнуты. Подъем до параллели. Не рывками.',
+					icon: 'fa-solid fa-weight-hanging',
+					time: 40,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '🔄'
+				},
+				{
+					name: 'АРМЕЙСКИЙ ЖИМ',
+					muscle: 'плечи',
+					muscleGroup: 'ДЕЛЬТЫ / ТРИЦЕПС',
+					description: 'Стоя или сидя. Жим гантелей/штанги вверх.',
+					icon: 'fa-solid fa-arrow-up',
+					time: 40,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '⬆️'
+				},
+				{
+					name: 'ТЯГА К ПОДБОРОДКУ',
+					muscle: 'плечи',
+					muscleGroup: 'ДЕЛЬТЫ / ТРАПЕЦИИ',
+					description: 'Узкий хват. Тянуть локти вверх вдоль корпуса.',
+					icon: 'fa-solid fa-arrow-up',
+					time: 40,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '⬆️'
+				},
+				{
+					name: 'РАЗВЕДЕНИЯ В НАКЛОНЕ',
+					muscle: 'плечи',
+					muscleGroup: 'ЗАДНИЕ ДЕЛЬТЫ',
+					description: 'Корпус параллельно полу. Разведение рук в стороны.',
+					icon: 'fa-solid fa-arrows-left-right',
+					time: 40,
+					location: 'home',
+					difficulty: 'INTERMEDIATE',
+					emoji: '🦋'
+				},
+				{
+					name: 'ПЛАНКА НА РУКАХ',
+					muscle: 'плечи',
+					muscleGroup: 'ПЛЕЧИ / КОР',
+					description: 'В упоре лежа на прямых руках. Держать статику.',
+					icon: 'fa-solid fa-person',
+					time: 40,
+					location: 'home',
+					difficulty: 'BEGINNER',
+					emoji: '🧱'
+				},
+				{
+					name: 'ВЫХОД СИЛОЙ',
+					muscle: 'плечи',
+					muscleGroup: 'ПЛЕЧИ / СПИНА',
+					description: 'На турнике. Из виса в упор. Требует подготовки.',
+					icon: 'fa-solid fa-arrow-up',
+					time: 20,
+					location: 'outdoor',
+					difficulty: 'ADVANCED',
+					emoji: '💪'
+				},
+				{
+					name: 'СТОЙКА НА РУКАХ',
+					muscle: 'плечи',
+					muscleGroup: 'ПЛЕЧИ / БАЛАНС',
+					description: 'У стены. Держать баланс. Для продвинутых.',
+					icon: 'fa-solid fa-person',
+					time: 30,
+					location: 'home',
+					difficulty: 'ADVANCED',
+					emoji: '🤸'
 				}
 			]
 
-			let currentFilters = {
-				search: '',
-				location: 'all',
-				muscle: 'all'
+			// Градиенты под группы мышц
+			const gradients = {
+				грудь: 'linear-gradient(145deg, #ff0844, #ff4567)',
+				спина: 'linear-gradient(145deg, #8e2de2, #4a00e0)',
+				ноги: 'linear-gradient(145deg, #00b09b, #96c93d)',
+				пресс: 'linear-gradient(145deg, #f7971e, #ffd200)',
+				плечи: 'linear-gradient(145deg, #1e3c72, #2a5298)'
 			}
 
-			// Функция создания карточки
-			function createExerciseCard(exercise) {
-				const card = document.createElement('div')
-				card.className = 'exercise-card brutal'
-				card.dataset.name = exercise.name.toLowerCase()
-				card.dataset.muscle = exercise.muscle
-				card.dataset.location = exercise.location
-
-				const locationIcon = exercise.location === 'home' ? '🏠' : '🌳'
-				const difficultyColor =
-					exercise.difficulty === 'BEGINNER'
-						? '#26de81'
-						: exercise.difficulty === 'INTERMEDIATE'
-							? '#f39c12'
-							: '#ff3333'
-
-				card.innerHTML = `
-                <div class="exercise-card-header">
-                    <span class="exercise-location">${locationIcon} ${exercise.location === 'home' ? 'ДОМА' : 'УЛИЦА'}</span>
-                    <span class="exercise-difficulty" style="background: ${difficultyColor}">${exercise.difficulty}</span>
-                </div>
-                <div class="exercise-card-body">
-                    <div class="exercise-icon">
-                        <i class="fas ${exercise.icon}"></i>
-                    </div>
-                    <h3 class="exercise-name">${exercise.name}</h3>
-                    <div class="exercise-muscle">${exercise.muscleGroup}</div>
-                    <p class="exercise-desc">${exercise.description}</p>
-                </div>
-                <div class="exercise-card-footer">
-                    <div class="exercise-timer" data-exercise="${exercise.name}">
-                        <div class="timer-display brutal">${formatTime(exercise.time)}</div>
-                        <div class="timer-progress">
-                            <div class="progress-fill" style="width: 100%"></div>
-                        </div>
-                        <div class="timer-actions">
-                            <button class="timer-btn start">▶ СТАРТ</button>
-                            <button class="timer-btn pause" disabled>⏸ ПАУЗА</button>
-                            <button class="timer-btn reset">↺ СБРОС</button>
-                        </div>
-                    </div>
-                </div>
-            `
-
-				setupTimer(card, exercise)
-				return card
+			// Цвет сложности
+			const difficultyColors = {
+				BEGINNER: '#26de81',
+				INTERMEDIATE: '#f39c12',
+				ADVANCED: '#333333'
 			}
 
+			// Форматирование времени
 			function formatTime(seconds) {
 				const mins = Math.floor(seconds / 60)
 				const secs = seconds % 60
 				return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`
 			}
 
+			// Настройка таймера
 			function setupTimer(card, exercise) {
-				const timerDiv = card.querySelector('.exercise-timer')
-				const timeDisplay = timerDiv.querySelector('.timer-display')
-				const progressFill = timerDiv.querySelector('.progress-fill')
-				const startBtn = timerDiv.querySelector('.start')
-				const pauseBtn = timerDiv.querySelector('.pause')
-				const resetBtn = timerDiv.querySelector('.reset')
+				const timerWrapper = card.querySelector('.timer-wrapper')
+				const timeDisplay = card.querySelector('.timer-display')
+				const progressFill = card.querySelector('.progress-fill')
+				const startBtn = card.querySelector('.start')
+				const pauseBtn = card.querySelector('.pause')
+				const resetBtn = card.querySelector('.reset')
 
 				let timeLeft = exercise.time
 				let timerInterval = null
@@ -299,9 +1420,11 @@
 					const progress = (timeLeft / exercise.time) * 100
 					progressFill.style.width = `${progress}%`
 
-					if (timeLeft <= 5) progressFill.style.background = '#ff3333'
+					if (timeLeft <= 5) progressFill.style.background = '#333333'
 					else if (timeLeft <= 10) progressFill.style.background = '#f39c12'
-					else progressFill.style.background = '#26de81'
+					else
+						progressFill.style.background =
+							difficultyColors[exercise.difficulty]
 				}
 
 				const startTimer = () => {
@@ -309,6 +1432,7 @@
 					isRunning = true
 					startBtn.disabled = true
 					pauseBtn.disabled = false
+					timerWrapper.classList.add('active')
 
 					timerInterval = setInterval(() => {
 						if (timeLeft > 0) {
@@ -317,7 +1441,7 @@
 						} else {
 							stopTimer()
 							if (navigator.vibrate) navigator.vibrate(500)
-							alert(`🔥 ${exercise.name} - ГОТОВО!`)
+							alert(`🔥 ${exercise.name} - ВЫПОЛНЕНО!`)
 						}
 					}, 1000)
 				}
@@ -327,6 +1451,7 @@
 					isRunning = false
 					startBtn.disabled = false
 					pauseBtn.disabled = true
+					timerWrapper.classList.remove('active')
 				}
 
 				const resetTimer = () => {
@@ -340,7 +1465,88 @@
 				resetBtn.addEventListener('click', resetTimer)
 			}
 
+			// Создание карточки упражнения
+			function createExerciseCard(exercise) {
+				const card = document.createElement('div')
+				card.className = 'exercise-card'
+				card.dataset.name = exercise.name.toLowerCase()
+				card.dataset.muscle = exercise.muscle
+				card.dataset.location = exercise.location
+
+				const locationIcon = exercise.location === 'home' ? '🏠' : '🌳'
+				const locationText = exercise.location === 'home' ? 'ДОМА' : 'НА УЛИЦЕ'
+
+				const uniqueId = `timer-${Date.now()}-${Math.random()}`
+
+				card.innerHTML = `
+                <div class="exercise-card-inner">
+                    <div class="exercise-card-header" style="background: '#333'}">
+                        <div class="header-overlay"></div>
+                        <div class="exercise-emojis">
+                            <span class="location-indicator">${locationIcon}</span>
+                        <div class="exercise-muscle-badge">${exercise.muscleGroup.split('/')[0].trim()}</div>
+
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-card-body">
+                        <div class="exercise-title-row">
+                            <h3 class="exercise-name">${exercise.name}</h3>
+                        </div>
+                        
+                        <div class="exercise-meta">
+                            <span class="meta-item" style="color: white">
+                               ${locationText}
+                            </span>
+                            <div class="exercise-tags" >
+                            ${exercise.muscleGroup
+															.split('/')
+															.map(
+																m =>
+																	`<span class="tag" style="color: white">${m.trim()}</span>`
+															)
+															.join('')}
+                        </div>
+                        </div>
+                        
+                        <p class="exercise-desc "style="color: white">${exercise.description}</p>
+                        
+                      
+                    </div>
+                    
+                    <div class="exercise-card-footer">
+                        <div class="timer-wrapper">
+                            <div class="timer-display">${formatTime(exercise.time)}</div>
+                            <div class="timer-progress">
+                                <div class="progress-fill" style="width: 100%; background: lightGreen"></div>
+                            </div>
+                            <div class="timer-actions">
+                                <button class="timer-btn start" title="Старт">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <button class="timer-btn pause" disabled title="Пауза">
+                                    <i class="fas fa-pause"></i>
+                                </button>
+                                <button class="timer-btn reset" title="Сброс">
+                                    <i class="fas fa-undo-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `
+
+				setupTimer(card, exercise)
+				return card
+			}
+
 			// Фильтрация
+			let currentFilters = {
+				search: '',
+				location: 'all',
+				muscle: 'all'
+			}
+
 			function filterExercises() {
 				const cards = document.querySelectorAll('.exercise-card')
 				let visibleCount = 0
@@ -360,7 +1566,7 @@
 						location === currentFilters.location
 
 					if (searchMatch && muscleMatch && locationMatch) {
-						card.style.display = 'flex'
+						card.style.display = 'block'
 						visibleCount++
 					} else {
 						card.style.display = 'none'
@@ -374,7 +1580,13 @@
 			// Инициализация
 			document.addEventListener('DOMContentLoaded', () => {
 				const grid = document.getElementById('exercises-grid')
-				exercises.forEach(ex => grid.appendChild(createExerciseCard(ex)))
+
+				// Перемешиваем для интереса
+				const shuffled = [...exercises].sort(() => Math.random() - 0.5)
+
+				shuffled.forEach(ex => {
+					grid.appendChild(createExerciseCard(ex))
+				})
 
 				// Поиск
 				document
@@ -390,7 +1602,6 @@
 						const filterType = btn.dataset.filter
 						const filterValue = btn.dataset.value
 
-						// Убираем active у всех кнопок этой группы
 						document
 							.querySelectorAll(`[data-filter="${filterType}"]`)
 							.forEach(b => b.classList.remove('active'))

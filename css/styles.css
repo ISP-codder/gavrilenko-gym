@@ -32,14 +32,10 @@ nav ul li a {
 	text-decoration: none;
 	font-weight: bold;
 	padding: 0.5rem 1rem;
-	border-radius: 5px;
 	transition: background-color 0.3s;
 }
 
-nav ul li a:hover,
-nav ul li a.active {
-	background-color: #555;
-}
+/*   */
 
 main {
 	flex: 1;
@@ -88,7 +84,7 @@ h1 {
 
 .feature i {
 	font-size: 3rem;
-	color: #007bff;
+	color: #333333;
 	margin-bottom: 1rem;
 }
 
@@ -102,7 +98,7 @@ h1 {
 
 .btn {
 	display: inline-block;
-	background-color: #007bff;
+	background-color: #333333;
 	color: #fff;
 	padding: 0.7rem 1.5rem;
 	text-decoration: none;
@@ -151,7 +147,7 @@ h1 {
 	background-color: #f9f9f9;
 	padding: 1.5rem;
 	border-radius: 5px;
-	border-left: 5px solid #007bff;
+	border-left: 5px solid #333333;
 }
 
 .bmi-result h2 {
@@ -186,7 +182,7 @@ h1 {
 .workout-icon {
 	font-size: 3rem;
 	text-align: center;
-	color: #007bff;
+	color: #333333;
 	margin-bottom: 1rem;
 }
 
@@ -220,7 +216,7 @@ h1 {
 	font-size: 2rem;
 	font-weight: bold;
 	margin-bottom: 0.5rem;
-	color: #007bff;
+	color: #333333;
 }
 
 .timer-controls {
@@ -243,28 +239,34 @@ h1 {
 }
 
 .timer-btn.start {
-	background-color: #28a745;
+	background-color: #666666;
 	color: #fff;
 }
 
 .timer-btn.pause {
-	background-color: #ffc107;
-	color: #333;
+	background-color: #888888;
+	color: #fff;
 }
 
 .timer-btn.reset {
-	background-color: #dc3545;
+	background-color: #333333;
 	color: #fff;
 }
 
 /* Адаптивность */
 @media (max-width: 768px) {
-	nav ul {
-		flex-direction: column;
-		align-items: center;
-		gap: 0.5rem;
+	.header-transparent {
+		padding: 1rem;
 	}
 
+	.header-transparent nav {
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.header-transparent nav ul {
+		gap: 1.5rem;
+	}
 	.features {
 		grid-template-columns: 1fr;
 	}
@@ -307,7 +309,7 @@ h1 {
 
 .search-bar input:focus {
 	outline: none;
-	border-color: #007bff;
+	border-color: #333333;
 	box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
 }
 
@@ -344,12 +346,12 @@ h1 {
 
 .location-btn:hover {
 	background: #f8f9fa;
-	border-color: #007bff;
+	border-color: #333333;
 }
 
 .location-btn.active {
-	background: #007bff;
-	border-color: #007bff;
+	background: #333333;
+	border-color: #333333;
 	color: white;
 }
 
@@ -370,7 +372,7 @@ h1 {
 
 .muscle-filters select:focus {
 	outline: none;
-	border-color: #007bff;
+	border-color: #333333;
 }
 
 .active-filters {
@@ -442,11 +444,11 @@ h1 {
 }
 
 .location-badge.home {
-	color: #26de81;
+	color: #333333;
 }
 
 .location-badge.outdoor {
-	color: #20bf6b;
+	color: #333333;
 }
 
 .workout-icon {
@@ -463,7 +465,7 @@ h1 {
 
 .workout-icon i {
 	font-size: 2.5rem;
-	color: #007bff;
+	color: #333333;
 }
 
 .exercise-emoji {
@@ -523,17 +525,17 @@ h1 {
 }
 
 .difficulty-badge.beginner {
-	background: #26de81;
+	background: #666666;
 	color: white;
 }
 
 .difficulty-badge.intermediate {
-	background: #f39c12;
+	background: #888888;
 	color: white;
 }
 
 .difficulty-badge.advanced {
-	background: #e74c3c;
+	background: #333333;
 	color: white;
 }
 
@@ -603,17 +605,17 @@ h1 {
 }
 
 .timer-btn.start {
-	background: #26de81;
+	background: #666666;
 	color: white;
 }
 
 .timer-btn.pause {
-	background: #f39c12;
+	background: #888888;
 	color: white;
 }
 
 .timer-btn.reset {
-	background: #e74c3c;
+	background: #333333;
 	color: white;
 }
 
@@ -634,7 +636,7 @@ h1 {
 }
 
 .timer.completed .time {
-	color: #e74c3c;
+	color: #333333;
 	animation: shake 0.5s;
 }
 
@@ -715,15 +717,15 @@ h1 {
 	position: absolute;
 	width: 100%;
 	z-index: 100;
+	padding: 1.5rem 2rem;
 }
 
 .header-transparent nav {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	max-width: 1400px;
-	margin: 0 auto;
-	padding: 1.5rem 2rem;
+	/* max-width: 1400px;
+	margin: 0 auto; */
 }
 
 .logo {
@@ -733,7 +735,7 @@ h1 {
 }
 
 .logo span {
-	color: #ff3333;
+	color: #333333;
 	background: white;
 	padding: 0.2rem 0.5rem;
 	margin-left: 0.3rem;
@@ -742,6 +744,7 @@ h1 {
 .header-transparent nav ul {
 	display: flex;
 	gap: 3rem;
+	list-style: none;
 }
 
 .header-transparent nav ul li a {
@@ -749,13 +752,14 @@ h1 {
 	font-weight: 700;
 	font-size: 1.1rem;
 	text-transform: uppercase;
+	text-decoration: none;
 	padding: 0.5rem 0;
 	border-bottom: 2px solid transparent;
 }
 
 .header-transparent nav ul li a:hover,
 .header-transparent nav ul li a.active {
-	border-bottom-color: #ff3333;
+	border-bottom-color: #333333;
 }
 
 /* Main full-width */
@@ -784,8 +788,8 @@ h1 {
 	height: 100%;
 	background: repeating-linear-gradient(
 		45deg,
-		rgba(255, 51, 51, 0.05) 0px,
-		rgba(255, 51, 51, 0.05) 2px,
+		rgba(51, 51, 51, 0.05) 0px,
+		rgba(51, 51, 51, 0.05) 2px,
 		transparent 2px,
 		transparent 8px
 	);
@@ -814,7 +818,7 @@ h1 {
 }
 
 .hero-title .accent {
-	color: #ff3333;
+	color: #333333;
 	display: inline-block;
 	background: white;
 	padding: 0 0.5rem;
@@ -837,7 +841,7 @@ h1 {
 }
 
 .btn.brutal {
-	background: #ff3333;
+	background: #333333;
 	color: white;
 	border: 3px solid white;
 	padding: 1rem 2rem;
@@ -873,7 +877,7 @@ h1 {
 .stat-number {
 	font-size: 1.8rem;
 	font-weight: 900;
-	color: #ff3333;
+	color: #333333;
 }
 
 .stat-label {
@@ -898,7 +902,7 @@ h1 {
 	position: absolute;
 	bottom: -1rem;
 	left: -1rem;
-	background: #ff3333;
+	background: #333333;
 	color: white;
 	padding: 1rem;
 	font-weight: 900;
@@ -933,12 +937,12 @@ h1 {
 }
 
 .value-card.accent {
-	background: #ff3333;
+	background: #000000;
 }
 
 .value-card.accent .value-feature {
 	background: white;
-	color: #ff3333;
+	color: #333333;
 }
 
 .value-icon {
@@ -959,12 +963,12 @@ h1 {
 }
 
 .value-feature {
-	background: #ff3333;
-	color: white;
+	background: #ffffff;
+	color: rgb(0, 0, 0);
 	padding: 0.5rem 1rem;
 	font-weight: 900;
 	display: inline-block;
-	border: 2px solid white;
+	border: 2px solid rgb(0, 0, 0);
 }
 
 /* BMI Showcase */
@@ -984,12 +988,12 @@ h1 {
 .section-tag.brutal {
 	font-size: 1rem;
 	font-weight: 900;
-	color: #ff3333;
+	color: #333333;
 	background: white;
 	padding: 0.3rem 1rem;
 	display: inline-block;
 	margin-bottom: 1rem;
-	border: 2px solid #ff3333;
+	border: 2px solid #333333;
 }
 
 .section-title.brutal {
@@ -1023,7 +1027,8 @@ h1 {
 
 .preview-result {
 	display: flex;
-	align-items: baseline;
+	align-items: center;
+	justify-content: space-around;
 	gap: 0.5rem;
 	margin-bottom: 1.5rem;
 }
@@ -1031,14 +1036,14 @@ h1 {
 .result-value {
 	font-size: 3rem;
 	font-weight: 900;
-	color: #ff3333;
+	color: #333333;
 }
 
 .result-label {
 	font-size: 1.2rem;
 	font-weight: 700;
 	background: white;
-	color: #ff3333;
+	color: #333333;
 	padding: 0.2rem 0.5rem;
 }
 
@@ -1051,7 +1056,7 @@ h1 {
 
 .progress-fill {
 	height: 100%;
-	background: #ff3333;
+	background: #333333;
 	width: 0%;
 }
 
@@ -1089,7 +1094,7 @@ h1 {
 }
 
 .feature-row i {
-	color: #ff3333;
+	color: #ffffff;
 	font-size: 1.5rem;
 }
 
@@ -1137,14 +1142,14 @@ h1 {
 }
 
 .exercise-item i {
-	color: #ff3333;
+	color: #333333;
 	font-size: 1.2rem;
 	width: 2rem;
 }
 
 .item-time {
 	margin-left: auto;
-	background: #ff3333;
+	background: #333333;
 	padding: 0.2rem 0.5rem;
 	font-weight: 900;
 }
@@ -1181,7 +1186,7 @@ h1 {
 }
 
 .filter-tag.active {
-	background: #ff3333;
+	background: #333333;
 }
 
 .timer-preview.brutal {
@@ -1196,7 +1201,7 @@ h1 {
 	font-weight: 900;
 	font-family: monospace;
 	margin-bottom: 1rem;
-	color: #ff3333;
+	color: #333333;
 }
 
 .timer-controls {
@@ -1216,7 +1221,7 @@ h1 {
 }
 
 .timer-preview-btn:hover {
-	background: #ff3333;
+	background: #333333;
 }
 
 /* Testimonials */
@@ -1242,14 +1247,14 @@ h1 {
 }
 
 .testimonial-card.accent {
-	background: #ff3333;
+	background: #333333;
 }
 
 .quote {
 	font-size: 4rem;
 	font-weight: 900;
 	line-height: 1;
-	color: #ff3333;
+	color: #333333;
 	margin-bottom: 1rem;
 }
 
@@ -1279,7 +1284,7 @@ h1 {
 /* CTA секция */
 .cta-full {
 	padding: 6rem 4rem;
-	background: #ff3333;
+	background: #333333;
 	border-top: 4px solid white;
 	border-bottom: 4px solid white;
 }
@@ -1327,7 +1332,7 @@ h1 {
 
 .btn.brutal.outlined:hover {
 	background: white;
-	color: #ff3333;
+	color: #333333;
 }
 
 /* Footer */
@@ -1351,7 +1356,7 @@ h1 {
 }
 
 .footer-logo span {
-	color: #ff3333;
+	color: #333333;
 	background: white;
 	padding: 0.2rem 0.5rem;
 }
@@ -1396,6 +1401,7 @@ h1 {
 	}
 
 	.hero-title {
+		margin-top: 100px;
 		font-size: 3rem;
 	}
 
@@ -1452,7 +1458,7 @@ h1 {
 }
 
 .bmi-hero-title .accent-block {
-	background: #ff3333;
+	background: #333333;
 	color: white;
 	padding: 0.2rem 0.5rem;
 	display: inline-block;
@@ -1467,7 +1473,7 @@ h1 {
 }
 
 .highlight {
-	color: #ff3333;
+	color: #333333;
 	font-weight: 700;
 	background: white;
 	padding: 0.2rem 0.5rem;
@@ -1490,7 +1496,7 @@ h1 {
 }
 
 .fact i {
-	color: #ff3333;
+	color: #333333;
 }
 
 .bmi-scale.brutal {
@@ -1512,19 +1518,19 @@ h1 {
 }
 
 .scale-item.under {
-	background: #3498db20;
+	background: #66666620;
 }
 .scale-item.normal {
-	background: #26de8120;
+	background: #88888820;
 }
 .scale-item.over {
-	background: #f39c1220;
+	background: #aaaaaa20;
 }
 .scale-item.obese {
-	background: #ff333320;
+	background: #33333320;
 }
 .scale-item.active {
-	background: #ff3333;
+	background: #333333;
 	color: white;
 	transform: scale(1.05);
 	border-width: 4px;
@@ -1556,7 +1562,7 @@ h1 {
 	font-size: 2rem;
 	font-weight: 900;
 	margin-bottom: 2rem;
-	color: #ff3333;
+	color: #333333;
 }
 
 .input-group.brutal {
@@ -1573,7 +1579,7 @@ h1 {
 }
 
 .input-group label i {
-	color: #ff3333;
+	color: #333333;
 }
 
 .brutal-input {
@@ -1588,7 +1594,7 @@ h1 {
 
 .brutal-input:focus {
 	outline: none;
-	border-color: #ff3333;
+	border-color: #333333;
 }
 
 .result-card.brutal {
@@ -1614,13 +1620,13 @@ h1 {
 .result-value {
 	font-size: 4rem;
 	font-weight: 900;
-	color: #ff3333;
+	color: #333333;
 	line-height: 1;
 }
 
 .category-badge {
 	display: inline-block;
-	background: #ff3333;
+	background: #333333;
 	padding: 0.5rem 1.5rem;
 	font-weight: 900;
 	font-size: 1.3rem;
@@ -1641,7 +1647,7 @@ h1 {
 
 .progress-fill {
 	height: 100%;
-	background: #ff3333;
+	background: #333333;
 	transition: width 0.3s;
 }
 
@@ -1663,7 +1669,7 @@ h1 {
 }
 
 .result-recommendations i {
-	color: #ff3333;
+	color: #333333;
 	font-size: 1.5rem;
 }
 
@@ -1698,15 +1704,15 @@ h1 {
 }
 
 .scale-card.active {
-	border-color: #ff3333;
-	background: #ff3333;
+	border-color: #333333;
+	background: #333333;
 }
 
 .scale-range {
 	font-size: 1.5rem;
 	font-weight: 900;
 	margin-bottom: 1rem;
-	color: #ff3333;
+	color: #333333;
 }
 
 .scale-card.active .scale-range {
@@ -1751,7 +1757,7 @@ h1 {
 }
 
 .advice-card.accent {
-	background: #ff3333;
+	background: #333333;
 	border-color: white;
 }
 
@@ -1779,7 +1785,7 @@ h1 {
 	content: '⚡';
 	position: absolute;
 	left: 0;
-	color: #ff3333;
+	color: #333333;
 }
 
 .advice-card.accent li::before {
@@ -1789,7 +1795,7 @@ h1 {
 /* Мини CTA */
 .cta-mini {
 	padding: 4rem;
-	background: #ff3333;
+	background: #333333;
 }
 
 .cta-mini-content {
@@ -1845,7 +1851,7 @@ h1 {
 }
 
 .workouts-hero-title .accent-block {
-	background: #ff3333;
+	background: #333333;
 	color: white;
 	padding: 0.2rem 0.5rem;
 	display: inline-block;
@@ -1910,7 +1916,7 @@ h1 {
 	left: 1rem;
 	top: 50%;
 	transform: translateY(-50%);
-	color: #ff3333;
+	color: #333333;
 	font-size: 1.2rem;
 }
 
@@ -1924,17 +1930,9 @@ h1 {
 	font-size: 1.1rem;
 }
 
-.filter-group.brutal.horizontal {
-	display: flex;
-	align-items: center;
-	gap: 2rem;
-	margin-bottom: 1rem;
-	flex-wrap: wrap;
-}
-
 .filter-label {
 	font-weight: 900;
-	color: #ff3333;
+	color: #333333;
 	min-width: 80px;
 }
 
@@ -1955,7 +1953,7 @@ h1 {
 }
 
 .filter-btn.active {
-	background: #ff3333;
+	background: #333333;
 	border-color: white;
 }
 
@@ -2001,7 +1999,7 @@ h1 {
 
 .exercise-location {
 	font-weight: 700;
-	color: #ff3333;
+	color: #333333;
 }
 
 .exercise-difficulty {
@@ -2011,13 +2009,13 @@ h1 {
 }
 
 .exercise-card-body {
-	padding: 2rem;
+	padding: 1rem;
 	flex: 1;
 }
 
 .exercise-icon {
 	font-size: 3rem;
-	color: #ff3333;
+	color: #333333;
 	margin-bottom: 1rem;
 	text-align: center;
 }
@@ -2054,7 +2052,7 @@ h1 {
 	font-weight: 900;
 	font-family: monospace;
 	text-align: center;
-	color: #ff3333;
+	color: #333333;
 	background: #1a1a1a;
 	padding: 1rem;
 	border: 2px solid white;
@@ -2085,7 +2083,7 @@ h1 {
 }
 
 .timer-btn:not(:disabled):hover {
-	background: #ff3333;
+	background: #333333;
 }
 
 .timer-btn:disabled {
@@ -2094,11 +2092,11 @@ h1 {
 }
 
 .timer-btn.start:not(:disabled) {
-	background: #26de81;
+	background: #666666;
 }
 
 .timer-btn.pause:not(:disabled) {
-	background: #f39c12;
+	background: #888888;
 }
 
 .no-results.brutal {
@@ -2113,7 +2111,7 @@ h1 {
 
 .no-results i {
 	font-size: 4rem;
-	color: #ff3333;
+	color: #333333;
 	margin-bottom: 1rem;
 }
 

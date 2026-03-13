@@ -4,12 +4,600 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>ИМТ - TRAIN HARD</title>
-		<link rel="stylesheet" href="css/styles.css" />
 		<link
 			rel="stylesheet"
 			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+
+			body {
+				font-family: 'Arial', sans-serif;
+				background: #0a0a0a;
+				color: #f5f5f5;
+				line-height: 1.6;
+			}
+
+			/* Хедер */
+			.header-transparent {
+				background: transparent;
+				position: absolute;
+				width: 100%;
+				z-index: 100;
+				padding: 1.5rem 2rem;
+			}
+
+			.header-transparent nav {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				/* max-width: 1400px;
+				margin: 0 auto; */
+			}
+
+			.logo {
+				font-size: 1.8rem;
+				font-weight: 900;
+				letter-spacing: -1px;
+			}
+
+			.logo span {
+				color: #333333;
+				background: white;
+				padding: 0.2rem 0.5rem;
+				margin-left: 0.3rem;
+			}
+
+			.header-transparent nav ul {
+				display: flex;
+				gap: 3rem;
+				list-style: none;
+			}
+
+			.header-transparent nav ul li a {
+				color: #f5f5f5;
+				font-weight: 700;
+				font-size: 1.1rem;
+				text-transform: uppercase;
+				text-decoration: none;
+				padding: 0.5rem 0;
+				border-bottom: 2px solid transparent;
+			}
+
+			.header-transparent nav ul li a:hover,
+			.header-transparent nav ul li a.active {
+				border-bottom-color: #333333;
+			}
+
+			/* Основной контейнер */
+			.container {
+				max-width: 1400px;
+				margin: 0 auto;
+			}
+
+			/* Hero секция */
+			.bmi-hero {
+				padding: 8rem 0 3rem;
+				border-bottom: 2px solid #333;
+			}
+
+			.bmi-tag {
+				display: inline-block;
+				background: white;
+				color: #333333;
+				padding: 0.5rem 1.5rem;
+				font-weight: 900;
+				font-size: 1rem;
+				border: 2px solid #333333;
+				margin-bottom: 2rem;
+			}
+
+			.bmi-hero-grid {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 4rem;
+				align-items: center;
+			}
+
+			.bmi-hero-title {
+				font-size: 4.5rem;
+				font-weight: 900;
+				line-height: 0.9;
+				text-transform: uppercase;
+				margin-bottom: 1.5rem;
+			}
+
+			.bmi-hero-title .accent-block {
+				background: #333333;
+				color: white;
+				padding: 0.2rem 0.5rem;
+				display: inline-block;
+			}
+
+			.bmi-hero-desc {
+				font-size: 1.2rem;
+				color: #a0a0a0;
+				margin-bottom: 2rem;
+				max-width: 90%;
+			}
+
+			.bmi-features {
+				display: flex;
+				gap: 2rem;
+			}
+
+			.feature-item {
+				display: flex;
+				align-items: center;
+				gap: 0.5rem;
+				background: #1a1a1a;
+				padding: 0.8rem 1.5rem;
+				border: 2px solid white;
+				font-weight: 700;
+			}
+
+			.feature-item i {
+				color: #333333;
+			}
+
+			/* Шкала ИМТ */
+			.bmi-scale-visual {
+				background: #1a1a1a;
+				border: 4px solid white;
+				padding: 2rem;
+				box-shadow: 12px 12px 0 white;
+			}
+
+			.scale-item {
+				display: flex;
+				align-items: center;
+				gap: 1rem;
+				padding: 1rem;
+				margin-bottom: 0.5rem;
+				border: 2px solid white;
+				font-weight: 700;
+			}
+
+			.scale-item.active {
+				background: #333333;
+				border-width: 3px;
+				transform: scale(1.02);
+			}
+
+			.scale-range {
+				min-width: 80px;
+				font-weight: 900;
+				color: #333333;
+			}
+
+			.scale-item.active .scale-range {
+				color: white;
+			}
+
+			.scale-label {
+				flex: 1;
+			}
+
+			/* Калькулятор */
+			.calculator-section {
+				padding: 4rem 0;
+			}
+
+			.calculator-grid {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 2rem;
+			}
+
+			.calculator-card {
+				background: #1a1a1a;
+				border: 4px solid white;
+				padding: 2.5rem;
+				box-shadow: 12px 12px 0 white;
+			}
+
+			.calculator-title {
+				font-size: 2rem;
+				font-weight: 900;
+				margin-bottom: 2rem;
+				color: #333333;
+			}
+
+			.input-group {
+				margin-bottom: 2rem;
+			}
+
+			.input-group label {
+				display: flex;
+				align-items: center;
+				gap: 0.5rem;
+				font-weight: 700;
+				margin-bottom: 0.5rem;
+				font-size: 1.1rem;
+			}
+
+			.input-group label i {
+				color: #333333;
+			}
+
+			.brutal-input {
+				width: 100%;
+				background: #0a0a0a;
+				border: 3px solid white;
+				padding: 1rem;
+				color: white;
+				font-size: 1.2rem;
+				font-weight: 700;
+			}
+
+			.brutal-input:focus {
+				outline: none;
+				border-color: #333333;
+			}
+
+			.btn.brutal {
+				background: #333333;
+				color: white;
+				border: 3px solid white;
+				padding: 1rem 2rem;
+				font-weight: 900;
+				font-size: 1.2rem;
+				text-transform: uppercase;
+				display: inline-flex;
+				align-items: center;
+				gap: 1rem;
+				box-shadow: 5px 5px 0 white;
+				transition: 0.1s linear;
+				cursor: pointer;
+				width: 100%;
+				justify-content: center;
+			}
+
+			.btn.brutal:hover {
+				transform: translate(3px, 3px);
+				box-shadow: 2px 2px 0 white;
+			}
+
+			/* Результат */
+			.result-card {
+				background: #1a1a1a;
+				border: 4px solid white;
+				padding: 2.5rem;
+				box-shadow: 12px 12px 0 white;
+			}
+
+			.result-header {
+				display: flex;
+				justify-content: space-between;
+				align-items: baseline;
+				margin-bottom: 1.5rem;
+			}
+
+			.result-label {
+				font-size: 1.2rem;
+				font-weight: 700;
+				color: #ffffff;
+			}
+
+			.result-value {
+				font-size: 4rem;
+				font-weight: 900;
+				color: #ffffff;
+				line-height: 1;
+			}
+
+			.result-category {
+				margin-bottom: 2rem;
+			}
+
+			.category-badge {
+				display: inline-block;
+				background: #333333;
+				padding: 0.8rem 2rem;
+				font-weight: 900;
+				font-size: 1.3rem;
+				border: 3px solid white;
+			}
+
+			.result-progress {
+				margin: 2rem 0;
+			}
+
+			.progress-track {
+				height: 12px;
+				background: #333;
+				border: 2px solid white;
+				margin-bottom: 0.5rem;
+			}
+
+			.progress-fill {
+				height: 100%;
+				background: #333333;
+				transition: width 0.3s;
+				width: 0%;
+			}
+
+			.progress-markers {
+				display: flex;
+				justify-content: space-between;
+				color: #a0a0a0;
+				font-weight: 700;
+				font-size: 0.9rem;
+			}
+
+			.result-recommendations {
+				background: #0a0a0a;
+				border: 2px solid white;
+				padding: 1.5rem;
+				font-size: 1.1rem;
+				display: flex;
+				gap: 1rem;
+				margin-top: 2rem;
+			}
+
+			.result-recommendations i {
+				color: #333333;
+				font-size: 1.5rem;
+			}
+
+			/* Категории веса */
+			.categories-section {
+				padding: 4rem 0;
+				background: #1a1a1a;
+				border-top: 4px solid white;
+				border-bottom: 4px solid white;
+			}
+
+			.section-title {
+				font-size: 3rem;
+				font-weight: 900;
+				text-transform: uppercase;
+				margin-bottom: 3rem;
+			}
+
+			.categories-grid {
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
+				gap: 1.5rem;
+			}
+
+			.category-card {
+				background: #0a0a0a;
+				border: 3px solid white;
+				padding: 2rem;
+				box-shadow: 8px 8px 0 white;
+			}
+
+			.category-card.active {
+				border-color: #333333;
+				background: #333333;
+			}
+
+			.category-range {
+				font-size: 1.8rem;
+				font-weight: 900;
+				margin-bottom: 1rem;
+				color: #333333;
+			}
+
+			.category-card.active .category-range {
+				color: white;
+			}
+
+			.category-card h3 {
+				font-size: 1.5rem;
+				margin-bottom: 1rem;
+			}
+
+			.category-card p {
+				color: #a0a0a0;
+				font-size: 0.95rem;
+			}
+
+			.category-card.active p {
+				color: white;
+			}
+
+			/* Рекомендации */
+			.advice-section {
+				padding: 4rem 0;
+			}
+
+			.advice-grid {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 2rem;
+			}
+
+			.advice-card {
+				background: #1a1a1a;
+				border: 3px solid white;
+				padding: 2rem;
+				box-shadow: 8px 8px 0 white;
+			}
+
+			.advice-card.accent {
+				background: #333333;
+			}
+
+			.advice-icon {
+				font-size: 3rem;
+				margin-bottom: 1rem;
+			}
+
+			.advice-card h3 {
+				font-size: 1.8rem;
+				margin-bottom: 1.5rem;
+			}
+
+			.advice-list {
+				list-style: none;
+			}
+
+			.advice-list li {
+				margin-bottom: 0.8rem;
+				padding-left: 1.5rem;
+				position: relative;
+				color: #a0a0a0;
+			}
+
+			.advice-card.accent .advice-list li {
+				color: white;
+			}
+
+			.advice-list li::before {
+				content: '⚡';
+				position: absolute;
+				left: 0;
+				color: #333333;
+			}
+
+			.advice-card.accent .advice-list li::before {
+				color: white;
+			}
+
+			/* Мини CTA */
+			.cta-mini {
+				padding: 3rem;
+				background: #333333;
+				border: 4px solid white;
+				box-shadow: 12px 12px 0 white;
+				margin: 2rem 0 4rem;
+			}
+
+			.cta-content {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 2rem;
+			}
+
+			.cta-content h3 {
+				font-size: 2rem;
+				font-weight: 900;
+				color: white;
+			}
+
+			.cta-content p {
+				font-size: 1.2rem;
+				color: rgba(255, 255, 255, 0.8);
+			}
+
+			.btn-link {
+				background: white;
+				color: #333333;
+				border: 3px solid white;
+				padding: 1rem 2rem;
+				font-weight: 900;
+				font-size: 1.2rem;
+				text-transform: uppercase;
+				text-decoration: none;
+				display: inline-flex;
+				align-items: center;
+				gap: 1rem;
+				box-shadow: 5px 5px 0 #0a0a0a;
+				transition: 0.1s linear;
+			}
+
+			.btn-link:hover {
+				transform: translate(3px, 3px);
+				box-shadow: 2px 2px 0 #0a0a0a;
+			}
+
+			/* Футер */
+			.footer-full {
+				background: #0a0a0a;
+				padding: 2rem 0;
+				border-top: 4px solid white;
+			}
+
+			.footer-content {
+				max-width: 1400px;
+				margin: 0 auto;
+				padding: 0 2rem;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+			}
+
+			.footer-logo {
+				font-size: 1.5rem;
+				font-weight: 900;
+			}
+
+			.footer-logo span {
+				color: #333333;
+				background: white;
+				padding: 0.2rem 0.5rem;
+			}
+
+			/* Адаптивность */
+			@media (max-width: 1024px) {
+				.bmi-hero-grid,
+				.calculator-grid {
+					grid-template-columns: 1fr;
+				}
+
+				.categories-grid {
+					grid-template-columns: repeat(2, 1fr);
+				}
+
+				.advice-grid {
+					grid-template-columns: repeat(2, 1fr);
+				}
+
+				.cta-content {
+					flex-direction: column;
+					text-align: center;
+				}
+			}
+
+			@media (max-width: 768px) {
+				.header-transparent {
+					padding: 1rem;
+				}
+
+				.header-transparent nav {
+					flex-direction: column;
+					gap: 1rem;
+				}
+
+				.header-transparent nav ul {
+					gap: 1.5rem;
+				}
+
+				.bmi-tag {
+					margin-top: 15px;
+					margin-left: -10px;
+				}
+				.bmi-hero-title {
+					font-size: 3rem;
+				}
+
+				.categories-grid {
+					grid-template-columns: 1fr;
+				}
+
+				.advice-grid {
+					grid-template-columns: 1fr;
+				}
+
+				.footer-content {
+					flex-direction: column;
+					gap: 1rem;
+					text-align: center;
+				}
+
+				.bmi-features {
+					flex-direction: column;
+				}
+			}
+		</style>
 	</head>
-	<body class="bmi-page">
+	<body>
 		<header class="header-transparent">
 			<nav>
 				<div class="logo">💪 TRAIN<span>HARD</span></div>
@@ -21,208 +609,166 @@
 			</nav>
 		</header>
 
-		<main class="full-width">
-			<!-- Hero секция ИМТ -->
-			<section class="bmi-hero-full">
-				<div class="bmi-hero-grid">
-					<div class="bmi-hero-content">
-						<span class="section-tag brutal white">02 / КАЛЬКУЛЯТОР</span>
-						<h1 class="bmi-hero-title brutal">
-							<span>ИНДЕКС</span>
-							<span class="accent-block">МАССЫ</span>
-							<span>ТЕЛА</span>
-						</h1>
-						<p class="bmi-hero-desc">
-							Цифры не врут. Узнай свой ИМТ и получи
-							<span class="highlight">персональную стратегию</span>
-							действий. Никаких общих фраз — только конкретика.
-						</p>
-						<div class="bmi-quick-facts">
-							<div class="fact brutal">
-								<i class="fas fa-bolt"></i>
-								<span>Мгновенно</span>
-							</div>
-							<div class="fact brutal">
-								<i class="fas fa-bullseye"></i>
-								<span>Точно</span>
-							</div>
-							<div class="fact brutal">
-								<i class="fas fa-chart-line"></i>
-								<span>Советы</span>
-							</div>
+		<main>
+			<!-- Hero секция -->
+			<section class="bmi-hero">
+				<div class="container">
+					<span class="bmi-tag">02 / КАЛЬКУЛЯТОР</span>
+
+					<div class="bmi-hero-grid">
+						<div class="bmi-hero-content">
+							<h1 class="bmi-hero-title">
+								<span>ИНДЕКС</span>
+								<span class="accent-block">МАССЫ</span>
+								<span>ТЕЛА</span>
+							</h1>
 						</div>
-					</div>
-					<div class="bmi-hero-visual">
-						<div class="bmi-scale brutal">
-							<div class="scale-item under">Недостаток</div>
-							<div class="scale-item normal active">Норма</div>
-							<div class="scale-item over">Избыток</div>
-							<div class="scale-item obese">Ожирение</div>
+
+						<div class="bmi-scale-visual">
+							<div class="scale-item">
+								<span class="scale-range">< 18.5</span>
+								<span class="scale-label">Недостаток</span>
+							</div>
+							<div class="scale-item active">
+								<span class="scale-range">18.5 - 25</span>
+								<span class="scale-label">Норма</span>
+							</div>
+							<div class="scale-item">
+								<span class="scale-range">25 - 30</span>
+								<span class="scale-label">Избыток</span>
+							</div>
+							<div class="scale-item">
+								<span class="scale-range">30 - 40+</span>
+								<span class="scale-label">Ожирение</span>
+							</div>
 						</div>
 					</div>
 				</div>
 			</section>
 
-			<!-- Калькулятор ИМТ -->
-			<section class="calculator-full">
-				<div class="calculator-grid">
-					<div class="calculator-card brutal">
-						<h2 class="calculator-title">ВВЕДИ ДАННЫЕ</h2>
+			<!-- Калькулятор -->
+			<section class="calculator-section">
+				<div class="container">
+					<div class="calculator-grid">
+						<!-- Форма ввода -->
+						<div class="calculator-card">
+							<h2 class="calculator-title">ВВЕДИ ДАННЫЕ</h2>
 
-						<div class="input-group brutal">
-							<label for="weight">
-								<i class="fas fa-weight-scale"></i>
-								ВЕС (КГ)
-							</label>
-							<input
-								type="number"
-								id="weight"
-								placeholder="75"
-								class="brutal-input" />
+							<div class="input-group">
+								<label for="weight">
+									<i class="fas fa-weight-scale"></i>
+									ВЕС (КГ)
+								</label>
+								<input
+									type="number"
+									id="weight"
+									class="brutal-input"
+									placeholder="75"
+									value="75" />
+							</div>
+
+							<div class="input-group">
+								<label for="height">
+									<i class="fas fa-ruler"></i>
+									РОСТ (СМ)
+								</label>
+								<input
+									type="number"
+									id="height"
+									class="brutal-input"
+									placeholder="175"
+									value="175" />
+							</div>
+
+							<button id="calculate-bmi" class="btn brutal">
+								<span>РАССЧИТАТЬ</span>
+								<i class="fas fa-arrow-right"></i>
+							</button>
 						</div>
 
-						<div class="input-group brutal">
-							<label for="height">
-								<i class="fas fa-ruler"></i>
-								РОСТ (СМ)
-							</label>
-							<input
-								type="number"
-								id="height"
-								placeholder="178"
-								class="brutal-input" />
+						<!-- Результат -->
+						<div class="result-card" id="result-card" style="display: none">
+							<div class="result-header">
+								<span class="result-label">ТВОЙ ИМТ</span>
+								<span class="result-value" id="bmi-value">23.7</span>
+							</div>
+
+							<div class="result-category" id="bmi-category">
+								<span class="category-badge">НОРМАЛЬНЫЙ ВЕС</span>
+							</div>
+
+							<div class="result-progress">
+								<div class="progress-track">
+									<div
+										class="progress-fill"
+										id="bmi-progress"
+										style="width: 0%"></div>
+								</div>
+								<div class="progress-markers">
+									<span>18.5</span>
+									<span>25</span>
+									<span>30</span>
+									<span>35</span>
+								</div>
+							</div>
+
+							<div class="result-recommendations" id="bmi-recommendation">
+								<!-- Заполняется JS -->
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Категории веса -->
+			<section class="categories-section">
+				<div class="container">
+					<h2 class="section-title">КАТЕГОРИИ ВЕСА</h2>
+
+					<div class="categories-grid">
+						<div class="category-card">
+							<div class="category-range">< 18.5</div>
+							<h3>НЕДОСТАТОК</h3>
+							<p>Требуется набор массы. Фокус на силовые и питание.</p>
 						</div>
 
-						<button id="calculate-bmi" class="btn brutal large full-width">
-							<span>РАССЧИТАТЬ</span>
+						<div class="category-card active">
+							<div class="category-range">18.5 - 25</div>
+							<h3>НОРМА</h3>
+							<p>Отличная форма. Поддерживай режим и работай над рельефом.</p>
+						</div>
+
+						<div class="category-card">
+							<div class="category-range">25 - 30</div>
+							<h3>ИЗБЫТОК</h3>
+							<p>Пора сбрасывать. Кардио + дефицит калорий.</p>
+						</div>
+
+						<div class="category-card">
+							<div class="category-range">30 - 40+</div>
+							<h3>ОЖИРЕНИЕ</h3>
+							<p>Требуется консультация врача и системный подход.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- CTA -->
+			<div class="container">
+				<div class="cta-mini">
+					<div class="cta-content">
+						<div>
+							<h3>ЗНАЕШЬ СВОЙ ИМТ?</h3>
+							<p>Пора подбирать упражнения под твою цель</p>
+						</div>
+						<a href="workouts.html" class="btn-link">
+							<span>К ТРЕНИРОВКАМ</span>
 							<i class="fas fa-arrow-right"></i>
-						</button>
-					</div>
-
-					<div
-						class="result-card brutal"
-						id="result-card"
-						style="display: none">
-						<div class="result-header">
-							<span class="result-label">ТВОЙ ИМТ</span>
-							<span class="result-value" id="bmi-value">23.7</span>
-						</div>
-
-						<div class="result-category" id="bmi-category">
-							<span class="category-badge">НОРМАЛЬНЫЙ ВЕС</span>
-						</div>
-
-						<div class="result-progress brutal">
-							<div class="progress-track">
-								<div
-									class="progress-fill"
-									id="bmi-progress"
-									style="width: 60%"></div>
-							</div>
-							<div class="progress-markers">
-								<span>18.5</span>
-								<span>25</span>
-								<span>30</span>
-								<span>35</span>
-							</div>
-						</div>
-
-						<div class="result-recommendations brutal" id="bmi-recommendation">
-							<!-- Заполняется JS -->
-						</div>
+						</a>
 					</div>
 				</div>
-			</section>
-
-			<!-- Шкала ИМТ -->
-			<section class="bmi-scale-full">
-				<h2 class="section-title brutal white">КАТЕГОРИИ ВЕСА</h2>
-
-				<div class="scale-cards">
-					<div class="scale-card brutal under">
-						<div class="scale-range">< 18.5</div>
-						<h3>НЕДОСТАТОК</h3>
-						<p>Требуется набор массы. Фокус на силовые и питание.</p>
-						<div class="scale-icon">⚠️</div>
-					</div>
-
-					<div class="scale-card brutal normal active">
-						<div class="scale-range">18.5 - 25</div>
-						<h3>НОРМА</h3>
-						<p>Отличная форма. Поддерживай режим и работай над рельефом.</p>
-						<div class="scale-icon">✅</div>
-					</div>
-
-					<div class="scale-card brutal over">
-						<div class="scale-range">25 - 30</div>
-						<h3>ИЗБЫТОК</h3>
-						<p>Пора сбрасывать. Кардио + дефицит калорий.</p>
-						<div class="scale-icon">⚡</div>
-					</div>
-
-					<div class="scale-card brutal obese">
-						<div class="scale-range">30 - 40+</div>
-						<h3>ОЖИРЕНИЕ</h3>
-						<p>Требуется консультация врача и системный подход.</p>
-						<div class="scale-icon">🏥</div>
-					</div>
-				</div>
-			</section>
-
-			<!-- Рекомендации по категориям -->
-			<section class="advice-full">
-				<div class="advice-grid">
-					<div class="advice-card brutal">
-						<div class="advice-icon">🍗</div>
-						<h3>НАБОР МАССЫ</h3>
-						<ul>
-							<li>+500 ккал к норме</li>
-							<li>2г белка / кг веса</li>
-							<li>Базовая тройка</li>
-						</ul>
-					</div>
-
-					<div class="advice-card brutal accent">
-						<div class="advice-icon">⚖️</div>
-						<h3>ПОДДЕРЖАНИЕ</h3>
-						<ul>
-							<li>Баланс БЖУ</li>
-							<li>3-4 тренировки</li>
-							<li>Контроль веса</li>
-						</ul>
-					</div>
-
-					<div class="advice-card brutal">
-						<div class="advice-icon">🔥</div>
-						<h3>СНИЖЕНИЕ</h3>
-						<ul>
-							<li>-300 ккал дефицит</li>
-							<li>Кардио 3 раза</li>
-							<li>Больше клетчатки</li>
-						</ul>
-					</div>
-				</div>
-			</section>
-
-			<!-- Призыв к тренировкам -->
-			<section class="cta-mini brutal">
-				<div class="cta-mini-content">
-					<h3>ЗНАЕШЬ СВОЙ ИМТ?</h3>
-					<p>Пора подбирать упражнения под твою цель</p>
-					<a href="workouts.html" class="btn brutal">
-						<span>К ТРЕНИРОВКАМ</span>
-						<i class="fas fa-arrow-right"></i>
-					</a>
-				</div>
-			</section>
-		</main>
-
-		<footer class="footer-full">
-			<div class="footer-content">
-				<div class="footer-logo">💪 TRAIN<span>HARD</span></div>
-				<p>© 2025. Цифры не врут.</p>
 			</div>
-		</footer>
+		</main>
 
 		<script>
 			document
@@ -243,43 +789,37 @@
 					let category = ''
 					let recommendation = ''
 					let progressWidth = '0%'
-					let categoryClass = ''
 
 					if (bmi < 18.5) {
 						category = 'НЕДОСТАТОЧНАЯ МАССА'
 						recommendation =
 							'🍗 НАБИРАЙ: Увеличь калорийность на 300-500 ккал. Делай базу: присед, жим, тяга. 4-5 приемов пищи. Белок 2г/кг.'
 						progressWidth = '20%'
-						categoryClass = 'under'
 					} else if (bmi < 25) {
 						category = 'НОРМАЛЬНЫЙ ВЕС'
 						recommendation =
 							'✅ ДЕРЖИ: Отличный показатель! Работай над рельефом. Силовые 3 раза + кардио. Следи за качеством еды.'
 						progressWidth = '40%'
-						categoryClass = 'normal'
 					} else if (bmi < 30) {
 						category = 'ИЗБЫТОЧНАЯ МАССА'
 						recommendation =
 							'⚡ СБРАСЫВАЙ: Дефицит 300-400 ккал. Кардио 3-4 раза. Убери быстрые углеводы. Пей больше воды.'
 						progressWidth = '65%'
-						categoryClass = 'over'
 					} else if (bmi < 35) {
 						category = 'ОЖИРЕНИЕ I СТЕПЕНИ'
 						recommendation =
 							'⚠️ ДЕЙСТВУЙ: Врач + диетолог. Дефицит 500-600 ккал. Ходьба 10к шагов. Исключи сахар и фастфуд.'
 						progressWidth = '80%'
-						categoryClass = 'obese'
 					} else {
 						category = 'ОЖИРЕНИЕ II+ СТЕПЕНИ'
 						recommendation =
 							'🏥 СРОЧНО: Медицинское наблюдение. Плавное снижение. Только ходьба. Исключи всё вредное.'
 						progressWidth = '95%'
-						categoryClass = 'obese'
 					}
 
 					document.getElementById('bmi-value').textContent = bmiRounded
 					document.getElementById('bmi-category').innerHTML =
-						`<span class="category-badge ${categoryClass}">${category}</span>`
+						`<span class="category-badge">${category}</span>`
 					document.getElementById('bmi-progress').style.width = progressWidth
 					document.getElementById('bmi-recommendation').innerHTML =
 						`<i class="fas fa-lightbulb"></i> ${recommendation}`
